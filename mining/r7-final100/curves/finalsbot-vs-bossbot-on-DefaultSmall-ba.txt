@@ -1,0 +1,11 @@
+# file=finalsbot-vs-bossbot-on-DefaultSmall-ba.bc26 teamA=finalsbot teamB=bossbot map=DefaultSmall rounds=200 winner=A
+round,transA,transB,kingsA,kingsB,babiesA,babiesB,catA,catB,ratTrapsA,ratTrapsB,catTrapsA,catTrapsB
+1,0,0,24881,24881,1,1,0,0,0,0,0,0
+25,0,20,18251,17901,16,15,10,0,1,11,0,0
+50,135,95,16451,12551,16,13,10,0,7,9,0,0
+75,275,95,10801,4451,16,12,30,0,7,13,0,0
+100,415,95,7451,1751,16,8,30,0,10,10,0,0
+125,655,95,4551,451,22,4,30,0,6,7,0,0
+150,890,95,5801,11,20,0,30,0,3,3,0,0
+175,1130,95,6651,11,19,0,30,0,9,1,0,0
+200,1370,95,7401,10,18,0,50,0,13,0,0,0

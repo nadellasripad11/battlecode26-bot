@@ -1,0 +1,10 @@
+# file=bossbot-vs-benchbot-on-DefaultMedium-ab.bc26 teamA=bossbot teamB=benchbot map=DefaultMedium rounds=679 winner=B
+round,babiesA,carriedA,holdersA,babiesB,carriedB,holdersB,kingCarriedA,kingCarriedB
+1,0,0,0,0,0,0,0,0
+100,18,115,6,16,135,3,0,0
+200,18,195,9,17,360,3,0,0
+300,17,220,10,16,0,0,0,0
+400,20,140,5,16,380,2,0,0
+500,10,200,4,17,530,5,0,0
+600,11,236,8,17,90,2,0,0
+679,4,100,1,16,330,3,0,0

@@ -1,0 +1,8 @@
+# file=benchbot-vs-bossbot-on-ZeroDay-ba.bc26 teamA=benchbot teamB=bossbot map=ZeroDay rounds=497 winner=A
+round,babiesA,carriedA,holdersA,babiesB,carriedB,holdersB,kingCarriedA,kingCarriedB
+1,0,0,0,0,0,0,0,0
+100,17,180,2,15,175,5,0,0
+200,15,1115,12,16,400,11,0,0
+300,12,1320,11,10,360,5,0,0
+400,17,1720,8,12,335,6,0,0
+497,16,1508,8,1,0,0,0,0

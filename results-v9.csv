@@ -1,0 +1,27 @@
+timestamp,opponent,map,side,winner,rounds,reason
+2026-12-03 20:29 EST,benchbot,DefaultSmall,A,benchbot,440,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,DefaultSmall,B,benchbot,912,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,DefaultMedium,A,v9bot,616,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,DefaultMedium,B,benchbot,66,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,DefaultLarge,A,v9bot,924,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,DefaultLarge,B,benchbot,2000,The winning team had more points at the end of the game.
+2026-12-03 20:29 EST,benchbot,Meow,A,benchbot,897,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,Meow,B,benchbot,1043,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:29 EST,benchbot,ZeroDay,A,v9bot,2000,The winning team had more points at the end of the game.
+2026-12-03 20:29 EST,benchbot,ZeroDay,B,v9bot,2000,The winning team had more points at the end of the game.
+2026-12-03 20:36 EST,sprint2bot,DefaultSmall,A,sprint2bot,210,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,sprint2bot,DefaultSmall,B,sprint2bot,526,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,sprint2bot,DefaultMedium,A,sprint2bot,337,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,sprint2bot,DefaultMedium,B,sprint2bot,339,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,finalsbot,DefaultSmall,A,finalsbot,168,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,finalsbot,DefaultSmall,B,finalsbot,191,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,finalsbot,DefaultMedium,A,finalsbot,424,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,finalsbot,DefaultMedium,B,finalsbot,375,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,SPAARK,DefaultSmall,A,SPAARK,175,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,SPAARK,DefaultSmall,B,SPAARK,144,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,SPAARK,DefaultMedium,A,SPAARK,294,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,SPAARK,DefaultMedium,B,SPAARK,253,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,Version41,DefaultSmall,A,Version41,170,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,Version41,DefaultSmall,B,Version41,137,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,Version41,DefaultMedium,A,Version41,227,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 20:36 EST,Version41,DefaultMedium,B,Version41,238,The winning team destroyed all of the enemy team's rat kings.

@@ -58,6 +58,12 @@ run_game() {
     else
         echo "$name :: $line :: $reason"
     fi
+    # Record final points (never affects the game's return code).
+    # Safe for in-flight cycles: this file is replaced atomically, so a
+    # running batch keeps reading the old version via its open fd.
+    if [ $rc -eq 0 ] && [ -f "matches/${name}.bc26" ]; then
+        ./points-append.sh "matches/${name}.bc26" || true
+    fi
     return $rc
 }
 

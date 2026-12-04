@@ -1,0 +1,7 @@
+# file=bossbot-vs-finalsbot-on-DefaultLarge-ab.bc26 teamA=bossbot teamB=finalsbot map=DefaultLarge rounds=362 winner=B
+round,babiesA,carriedA,holdersA,babiesB,carriedB,holdersB,kingCarriedA,kingCarriedB
+1,0,0,0,0,0,0,0,0
+100,21,60,3,37,390,8,0,0
+200,9,30,2,23,540,13,0,0
+300,7,0,0,28,355,10,0,0
+362,3,0,0,35,935,16,0,0

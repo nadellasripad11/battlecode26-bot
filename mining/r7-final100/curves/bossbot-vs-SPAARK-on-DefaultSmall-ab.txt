@@ -1,0 +1,9 @@
+# file=bossbot-vs-SPAARK-on-DefaultSmall-ab.bc26 teamA=bossbot teamB=SPAARK map=DefaultSmall rounds=129 winner=B
+round,transA,transB,kingsA,kingsB,babiesA,babiesB,catA,catB,ratTrapsA,ratTrapsB,catTrapsA,catTrapsB
+1,0,0,24881,24881,1,1,0,0,0,0,0,0
+25,20,0,18801,21391,16,12,0,0,8,1,0,0
+50,40,80,12651,18641,14,11,0,0,8,4,0,0
+75,40,140,4751,11231,11,12,0,0,8,3,0,0
+100,50,275,1151,7081,8,12,0,0,1,7,0,0
+125,50,445,251,5881,0,12,0,0,0,6,0,0
+129,50,485,190,5701,0,12,0,0,0,5,0,0

@@ -411,12 +411,11 @@ public class RatKing {
             if (anchor != null && G.myLoc.distanceSquaredTo(anchor) > 25) Nav.goTo(anchor);
             return;
         }
-        // M76 nomadic advance: move toward the enemy king (symmetry
-        // prediction; map centre while symmetry is unknown) while the ring
-        // is with the king. Reached only when alliesNear10 >= 8 (the M32
-        // branches above return early otherwise), so the king never
-        // advances alone. The mine loop and mine/centre drift are gone.
-        MapLocation dest = G.enemyKingLoc != null ? G.enemyKingLoc
+        // M32: forward drift toward the nearest mine (centre fallback) —
+        // only with >= 8 allies within 10 (the branches above return early
+        // otherwise), so the king never drifts alone.
+        MapLocation mine = G.nearestMine();
+        MapLocation dest = mine != null ? mine
             : new MapLocation(G.mapW / 2, G.mapH / 2);
         if (G.myLoc.distanceSquaredTo(dest) > 25) Nav.goTo(dest);
     }

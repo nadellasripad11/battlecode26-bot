@@ -278,22 +278,26 @@ public class BabyRat {
         tryPickUp();
         MapLocation cheese = nearestCheese();
         if (cheese != null) { Nav.goTo(cheese); return; }
-        // M76 nomadic ring: station in a ring around the nearest allied
-        // king so the mass moves with the king. Offset by id so the rats
-        // spread (radius ~2-3, inside the king's 5-tile vision). Rats dart
-        // out to visible cheese (above) and return to the ring — the mass
-        // forages en route. When no king is known, fall back to the old
-        // per-rat mine / random target.
-        MapLocation king = G.nearestKingLoc();
-        if (king != null) {
-            Direction d = G.DIRS[Math.abs(G.myID) % 8];
-            int tx = Math.max(0, Math.min(G.mapW - 1, king.x + 2 * d.dx));
-            int ty = Math.max(0, Math.min(G.mapH - 1, king.y + 2 * d.dy));
-            MapLocation station = new MapLocation(tx, ty);
-            if (G.myLoc.distanceSquaredTo(station) > 4) { Nav.goTo(station); return; }
-            return;
+        // M85: map-gated subset ring (r25–r125, even IDs, not Large).
+        // M77/M84 proved the ring's GST gain is real but incompatible
+        // with the kill ON THE SAME MAP: any pre-trade ring keeps the
+        // fort dense (allies25 16–19) through the approach window, so
+        // their king holds at range and its mass grinds us down (kill
+        // lost r350/r349). The kill is a Large-map phenomenon, and
+        // Large is uniquely 60 wide (MapSize, measured from replays:
+        // Small 30, Medium 45, Large 60, Meow 50, ZeroDay 40) — so on
+        // Large this block never runs and the bot is pure M32+M48.
+        if (G.roundNum >= 25 && G.roundNum <= 125 && Math.abs(G.myID) % 2 == 0
+                && G.mapW < 60) {
+            MapLocation king = G.nearestKingLoc();
+            if (king != null) {
+                Direction d = G.DIRS[Math.abs(G.myID) % 8];
+                int sx = Math.max(0, Math.min(G.mapW - 1, king.x + 2 * d.dx));
+                int sy = Math.max(0, Math.min(G.mapH - 1, king.y + 2 * d.dy));
+                Nav.goTo(new MapLocation(sx, sy));
+                return;
+            }
         }
-        // No cheese visible: station at a known mine (cheese spawns there),
         // spread across mines by id so rats don't all pile on one. Only
         // wander to a random frontier point when no mine is known yet.
         if (G.target == null || G.myLoc.distanceSquaredTo(G.target) <= 4 ||

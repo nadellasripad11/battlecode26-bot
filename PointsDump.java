@@ -307,6 +307,14 @@ public class PointsDump {
             return new SpawnAction().__assign(actionTarget(turn, j), bb(turn));
         }
 
+        public static PlaceTrap placeTrapAt(Turn turn, int j) throws Exception {
+            return new PlaceTrap().__assign(actionTarget(turn, j), bb(turn));
+        }
+
+        public static TriggerTrap triggerTrapAt(Turn turn, int j) throws Exception {
+            return new TriggerTrap().__assign(actionTarget(turn, j), bb(turn));
+        }
+
         public static UpgradeToRatKing upgradeAt(Turn turn, int j) throws Exception {
             return new UpgradeToRatKing().__assign(actionTarget(turn, j), bb(turn));
         }

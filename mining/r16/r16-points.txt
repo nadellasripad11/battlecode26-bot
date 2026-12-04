@@ -1,0 +1,2 @@
+Version41-vs-bossbot-on-ZeroDay-ba.bc26,Version41,bossbot,ZeroDay,87,13,87,13,78,22,unknown,A,194,true,
+bossbot-vs-Version41-on-DefaultMedium-ab-m76.bc26,bossbot,Version41,DefaultMedium,0,100,0,100,0,100,unknown,B,777,false,65

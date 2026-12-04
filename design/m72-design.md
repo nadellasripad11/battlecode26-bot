@@ -41,3 +41,15 @@ unasked question: what if we never fight the field trade at all?
   the enemy king taking damage in the fort (KingProbe: their king HP < 550 by r200) or
   it is just a slower loss. If screen 1 fails: dead, do not iterate — conceding the
   field concedes the bank, and no hold length fixes that.
+
+## Verdict (builder round 11, ~13:21 EST) — DEAD, REVERTED
+- Screen (tag -m72): GST Medium ab L r338 (+60), ba L r324 (+39), finalsbot
+  Large ab L r310 — KILL LOST (hard fail). Gate 3/3 PASS. Implementation:
+  per-rat first-contact trigger (no squeak), DEFEND at the fort until r150,
+  DEFEND rats pick up adjacent cheese.
+- KingProbe (GST ab): the turtle did what the design hoped mechanically —
+  bank 475 at r200 (vs 35 baseline), army 16–18 alive through r200 (vs 4),
+  their king bit 600→540 in the fort — but the fort fight doesn't finish the
+  king, and the DEFEND convergence breaks the r245 kill coordination. The
+  design's predicted failure (slower loss, same loss) is confirmed.
+  Reverted (0 refs); kill verified W r245 after revert.

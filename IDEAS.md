@@ -968,3 +968,69 @@ X for Y rounds -> release to collect) or idle rats put to CAT work (M36).
 - **Ranking for builder round 11:** 1. M71 king-advance. 2. M72 turtle. 3. M63 poverty
   reserve. If all three die, the lever is a full rewrite of the force-allocation
   architecture (the pin itself), not another idea inside this framework.
+
+## Miner round 15 (2026-12-04 ~13:37–14:10 EST) — M73 pack foraging mined
+
+Detail in `mining/r15-summary.md`; new tool `BabyProbe.java` (ground-truth
+baby positions per round; fix: process ALL rounds for SpawnAction
+bookkeeping, print only sampled ones). Curves `mining/r15/curves/`,
+KingProbe `mining/r15/kings/`, baby positions `mining/r15/babies/`.
+
+- **C21 — [FORT] is a 5-tile-vision artifact.** King vision sqrt(25) = 5
+  tiles, baby sqrt(20) ≈ 4.5 tiles 90° cone (spec). `babies25`/`enemyD`/
+  `mass25` count only what the king itself senses. Probe r100 ground truth:
+  allies25=16, enemies25=12 vs [FORT] babies25=1, enemyD=999. The king's
+  whole defensive machinery (SOS, fortress, M48, drift gate) sees only a
+  5-tile bubble; the battle is at 10–25 tiles. The king is blind, not alone.
+- **C22 — the M73 pack DID cohere on Medium.** Ground truth r100: ab 16/18,
+  ba 14/15, benchbot 16/16 in one cluster each. "Never cohered" was bot-eye.
+  What differs is pack–king distance: Medium 9–17 tiles vs Large ~2–3.
+  Mines are learned only by sensing + symmetry, per rat, by random-walk
+  discovery (~75–100 rounds to converge). Medium → drift gate never fires
+  (king stays home, no SOS either); Large → gate fires r125 → king walks
+  out → kill breaks. Pack fragments over time as the mine depletes
+  (ba 14 → 7+3 by r125).
+- **Q1 — dispersion VERIFIED, refined.** Probe babiesB 16→15 (r100) →8
+  (r125) →8→6→2→1; bank 18301→6601→5001→901→1; transB flat after r125.
+  BabyProbe r100: 6 clusters (6,5,2,2,2,1) spanning x=11–34; worst local
+  odds (0 allies, 2 foes), (1,3), (1,3); 13/18 babies have foes ≤5. Only 3
+  of our babies are within 10 tiles of the king; 0 foes within 10, 12
+  within 25. The fort is empty; the army dies at 10–25 tiles in local
+  minorities.
+- **Q3 — benchbot +540 REAL, not generalizable.** PointsDump: M73 W r774
+  RATKING_DESTROYED (46–4, cheese 3115v685); M32 W r1314 RATKING_DESTROYED
+  (97–3, cheese 13733v2350). Pack holds 16v16 through r450 while benchbot
+  declines 16→11. Vs GST the same pack loses identically (ab/ba L r285);
+  at m73ba r100 the pack fights GST's 11-mass at even local odds (median 8
+  allies vs 4–5 foes ≤5) and still loses 5v1 by r125. GST's edge is
+  compound: mass (16→25, 2nd king ~r190) + economy (bank 1947 vs 580 at
+  r100; GST transA 775→2975, ours flat 115→190 — pack does not fix the
+  delivery freeze) + micro. Benchbot never masses and never out-economizes.
+- **M73b PRELIMINARY (round 13 owns the verdict; replay outcomes only).**
+  GST ba/ab both L r285; benchbot W r2000 on points (not a king kill);
+  finalsbot Large ab L r369, our king dead, pack wiped 16→1 by r150 despite
+  the king held at [16,34]. Worse than M73 on the kill game (r369 vs r446).
+  Screen bar: kill held W r245 AND benchbot W ≤ r900 AND GST ba death ≥ r350
+  or babies@r125 ≥ 12. If confirmed, M73b is dead — no further M73 variants;
+  the fort fight itself is lost even at home.
+- **M74 nomadic mobile mass (NEW architecture).** Abandon the fort: king +
+  army move together as one mass toward the enemy spawn from ~r25, navigating
+  by symmetry/dead reckoning (no sensing needed). Attacks all three
+  constraints: no stay-home kill to break (accept losing the finalsbot kill);
+  no sensing needed (sidesteps the reachability wall); no 2nd king needed
+  (the mass IS the win condition). Falsify on GST Medium ab/ba: our king
+  alive past r400 AND babies@r200 ≥ 10; finalsbot Large ab: kill may be lost
+  but our king alive at r300. If the mass dies en route like M66/M69 hunters,
+  dead.
+- **M75 squeak-mesh information layer (NEW architecture).** Every rat squeaks
+  position + enemy contact every turn; movement uses the mesh instead of
+  5-tile local sensing ("move toward the largest reported allied cluster",
+  "flee toward the fort when the mesh shows a superior enemy mass"). Attacks
+  the root cause (blindness), not the symptom (dispersion). Falsify on GST
+  Medium ba: babies@r125 ≥ 12 AND ≥1 rat within 5 tiles of GST's king by
+  r200. Risk: bytecode (GST's model is squeak-every-turn at bytecode cost).
+- **Ranking for builder round 13:** 1. M73b screen (in flight — confirm or
+  kill it, no variants). 2. M74 nomadic mass. 3. M75 mesh. If M74 and M75
+  both die, there is no lever left inside this bot's framework — the next
+  step is a genuinely different bot architecture (new packages, new roles,
+  new information layer from scratch), not another mechanism.

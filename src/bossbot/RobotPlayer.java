@@ -12,16 +12,6 @@ public class RobotPlayer {
                 Comms.sync();
                 boolean resqueakKing = Comms.listen();
                 if (resqueakKing && !G.squeakedThisTurn) Comms.squeakEnemyKing();
-                // M71 seed: a robot that SENSES the enemy king publishes
-                // its live location. The SQ_ENEMY_KING network had no seed
-                // (only the resqueak existed) — enemyKingLoc was the
-                // symmetry prediction, stale all game. This also freshens
-                // attackTarget()'s king fallback for every rat.
-                if (!G.squeakedThisTurn && G.nearestEnemyKing != null) {
-                    G.enemyKingLoc = G.nearestEnemyKing.location;
-                    G.enemyKingLastSeen = G.roundNum;
-                    Comms.squeakEnemyKing();
-                }
 
                 if (G.myType == UnitType.RAT_KING) {
                     RatKing.run();

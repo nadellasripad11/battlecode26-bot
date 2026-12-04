@@ -336,28 +336,6 @@ public class RatKing {
         }
     }
 
-    /**
-     * M71 gate: not Small (area > 900), bounded r75–400 window, army ≥ 16,
-     * bank > 300, enemy king sensed within 50 rounds, HP ≥ 300. Gate
-     * ADJUSTED from the design (bank > 2000, round ≥ 100): our bank is
-     * 535 by r100 vs GST, so the design gate can never fire and the
-     * screen would be null. The advance window this gives is ~r75–130
-     * (the bank collapses below 300 after the trade) — exactly the trade
-     * window the idea targets. Any off-condition resumes the M32 anchor.
-     */
-    static boolean m71Advance() throws GameActionException {
-        if (G.mapW * G.mapH <= 900) return false;
-        if (G.roundNum < 75 || G.roundNum >= 400) return false;
-        if (G.rc.getHealth() < 300) return false;
-        if (G.rc.getGlobalCheese() <= 300) return false;
-        int cost = G.rc.getCurrentRatCost();
-        int aliveRats = ((cost - 10) / 10) * 4;
-        if (aliveRats < 16) return false;
-        if (G.enemyKingLoc == null) return false;
-        if (G.roundNum - G.enemyKingLastSeen > 50) return false;
-        return true;
-    }
-
     /** Move: flee a cat perpendicular to its path; kite away from enemy rats;
      *  else drift toward a mine/centre. */
     static void moveKing() throws GameActionException {
@@ -388,15 +366,6 @@ public class RatKing {
         }
         if (G.nearestEnemy != null && G.nearestEnemyDist <= 18) {
             Direction toEnemy = G.myLoc.directionTo(G.nearestEnemy.location);
-            // M71 king-advance with the formation: gated advance toward
-            // the enemy king's last sensed location (see m71Advance).
-            // Overrides the kite below while gated on — the advance IS the
-            // move. The pin (BUILD_KING ring), M48 guard and traps ride
-            // with the king; only the king's destination changes.
-            if (m71Advance()) {
-                Nav.goTo(G.enemyKingLoc);
-                return;
-            }
             // M10: trap + dirt toward the enemy BEFORE the kite move.
             fleeScreen(toEnemy, true);
             if (G.rc.isActionReady() && G.rc.getGlobalCheese() > 150) {
@@ -415,16 +384,9 @@ public class RatKing {
                 return;
             }
         }
-        MapLocation mine = null;
-        int bd = 999999;
-        for (int i = 0; i < G.mineCount; i++) {
-            if (G.formLoc != null && G.mines[i].equals(G.formLoc)) continue;
-            int d = G.myLoc.distanceSquaredTo(G.mines[i]);
-            if (d < bd) { bd = d; mine = G.mines[i]; }
-        }
         // M7 fortress: after r1500, cluster kings together so one mass
         // defends all of them (r1810: 2 kings died ~20 rounds apart while
-        // 18 babies were elsewhere). This outranks the mine/centre drift.
+        // 18 babies were elsewhere). This outranks the advance below.
         if (G.roundNum >= 1500) {
             MapLocation other = nearestOtherKing();
             if (other != null && G.myLoc.distanceSquaredTo(other) > 625) {
@@ -437,9 +399,9 @@ public class RatKing {
         // the nearest other king if no babies are sensed) — never hold
         // alone while the army is elsewhere (the r98 rush-kill shape).
         // With no threat, never drift forward without mass: the king only
-        // advances (mine/centre) with >= 8 allies within 10; otherwise it
-        // closes toward the centroid instead. (The M7 cluster above is
-        // defensive consolidation, not gated.)
+        // advances with >= 8 allies within 10; otherwise it closes toward
+        // the centroid instead. (The M7 cluster above is defensive
+        // consolidation, not gated.)
         MapLocation anchor = armyCentroid != null ? armyCentroid : nearestOtherKing();
         if (massNearKing >= 2) {
             if (anchor != null && G.myLoc.distanceSquaredTo(anchor) > 25) Nav.goTo(anchor);
@@ -449,9 +411,13 @@ public class RatKing {
             if (anchor != null && G.myLoc.distanceSquaredTo(anchor) > 25) Nav.goTo(anchor);
             return;
         }
-        MapLocation dest = null;
-        if (mine != null && G.myLoc.distanceSquaredTo(mine) > 25) dest = mine;
-        else if (G.roundNum >= 300) dest = new MapLocation(G.mapW / 2, G.mapH / 2);
-        if (dest != null) Nav.goTo(dest);
+        // M76 nomadic advance: move toward the enemy king (symmetry
+        // prediction; map centre while symmetry is unknown) while the ring
+        // is with the king. Reached only when alliesNear10 >= 8 (the M32
+        // branches above return early otherwise), so the king never
+        // advances alone. The mine loop and mine/centre drift are gone.
+        MapLocation dest = G.enemyKingLoc != null ? G.enemyKingLoc
+            : new MapLocation(G.mapW / 2, G.mapH / 2);
+        if (G.myLoc.distanceSquaredTo(dest) > 25) Nav.goTo(dest);
     }
 }

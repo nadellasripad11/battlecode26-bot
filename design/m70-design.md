@@ -52,3 +52,12 @@
   helps or starves the main king faster.
 - Pass bar (unchanged): 2nd king forms FORWARD before r400 AND (GST
   death round +50 or a win) AND the kill held.
+
+## Verdict (builder round 11, ~13:35 EST) — DEAD, REVERTED
+- Screen 1 (tag -m70): GST Medium ab L r275 (r278), finalsbot W r245
+  (kill HELD). The form never fired — see the M70b update above.
+- Screen 2 (tag -m70b, gate fix): GST Medium ab L r254 (−24), finalsbot
+  Large ab L r321 — KILL LOST. Our 2nd king STILL never formed (form set
+  ~r50, never completed forward); the early form + forward ring pin cost
+  the kill. The 2nd-king path is closed: it doesn't form when gates pass,
+  and forcing it breaks the kill. Reverted (0 refs); kill verified W r245.

@@ -278,6 +278,21 @@ public class BabyRat {
         tryPickUp();
         MapLocation cheese = nearestCheese();
         if (cheese != null) { Nav.goTo(cheese); return; }
+        // M76 nomadic ring: station in a ring around the nearest allied
+        // king so the mass moves with the king. Offset by id so the rats
+        // spread (radius ~2-3, inside the king's 5-tile vision). Rats dart
+        // out to visible cheese (above) and return to the ring — the mass
+        // forages en route. When no king is known, fall back to the old
+        // per-rat mine / random target.
+        MapLocation king = G.nearestKingLoc();
+        if (king != null) {
+            Direction d = G.DIRS[Math.abs(G.myID) % 8];
+            int tx = Math.max(0, Math.min(G.mapW - 1, king.x + 2 * d.dx));
+            int ty = Math.max(0, Math.min(G.mapH - 1, king.y + 2 * d.dy));
+            MapLocation station = new MapLocation(tx, ty);
+            if (G.myLoc.distanceSquaredTo(station) > 4) { Nav.goTo(station); return; }
+            return;
+        }
         // No cheese visible: station at a known mine (cheese spawns there),
         // spread across mines by id so rats don't all pile on one. Only
         // wander to a random frontier point when no mine is known yet.

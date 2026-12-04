@@ -1,0 +1,11 @@
+timestamp,opponent,map,side,winner,rounds,reason
+2026-12-03 17:45 EST,benchbot,DefaultSmall,A,benchbot,820,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,DefaultSmall,B,benchbot,536,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,DefaultMedium,A,v3bot,933,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,DefaultMedium,B,benchbot,68,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,DefaultLarge,A,benchbot,1565,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,DefaultLarge,B,v3bot,951,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,Meow,A,benchbot,927,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,Meow,B,benchbot,591,The winning team destroyed all of the enemy team's rat kings.
+2026-12-03 17:45 EST,benchbot,ZeroDay,A,v3bot,2000,The winning team had more points at the end of the game.
+2026-12-03 17:45 EST,benchbot,ZeroDay,B,v3bot,1194,The winning team destroyed all of the enemy team's rat kings.

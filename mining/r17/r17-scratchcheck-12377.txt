@@ -1,0 +1,306 @@
+r28 CatScratch actor=1 loc=1851
+r35 TriggerTrap actor=10865 trapTeam=1 loc=958
+r50 CatScratch actor=2 loc=529
+r51 TriggerTrap actor=11217 trapTeam=2 loc=1049
+r56 CatScratch actor=2 loc=349
+r57 TriggerTrap actor=11336 trapTeam=1 loc=552
+r63 TriggerTrap actor=11403 trapTeam=1 loc=646
+r66 TriggerTrap actor=11336 trapTeam=1 loc=551
+r67 TriggerTrap actor=11403 trapTeam=1 loc=601
+r69 CatScratch actor=1 loc=1226
+r70 TriggerTrap actor=13022 trapTeam=1 loc=479
+r76 CatScratch actor=1 loc=1231
+r81 CatScratch actor=2 loc=794
+r83 CatScratch actor=1 loc=1275
+r84 CatScratch actor=2 loc=657
+r89 CatScratch actor=1 loc=1273
+r92 TriggerTrap actor=14019 trapTeam=2 loc=820
+r94 TriggerTrap actor=11989 trapTeam=2 loc=776
+r103 king 12377 loc=(20,29) hp=100
+r104 king 12377 loc=(19,30) hp=100
+r105 king 12377 loc=(18,29) hp=100
+r106 king 12377 loc=(17,29) hp=100
+r107 TriggerTrap actor=11019 trapTeam=2 loc=818
+r107 king 12377 loc=(16,29) hp=100
+r108 CatScratch actor=1 loc=1238
+r108 king 12377 loc=(15,29) hp=100
+r109 king 12377 loc=(14,29) hp=100
+r110 king 12377 loc=(13,29) hp=100
+r111 king 12377 loc=(12,29) hp=100
+r112 CatScratch actor=1 loc=1197
+r112 king 12377 loc=(11,29) hp=100
+r113 TriggerTrap actor=12508 trapTeam=1 loc=731
+r113 king 12377 loc=(10,29) hp=100
+r114 king 12377 loc=(9,28) hp=100
+r115 king 12377 loc=(8,27) hp=100
+r116 king 12377 loc=(7,28) hp=100
+r117 CatScratch actor=1 loc=1286
+r117 king 12377 loc=(6,29) hp=100
+r118 CatScratch actor=2 loc=881
+r118 king 12377 loc=(5,30) hp=100
+r119 king 12377 loc=(6,29) hp=100
+r120 king 12377 loc=(7,29) hp=100
+r121 CatScratch actor=2 loc=971
+r121 king 12377 loc=(8,28) hp=100
+r122 king 12377 loc=(9,27) hp=100
+r123 king 12377 loc=(10,26) hp=100
+r124 king 12377 loc=(10,26) hp=100
+r125 king 12377 loc=(11,25) hp=100
+r126 king 12377 loc=(12,24) hp=100
+r127 king 12377 loc=(11,25) hp=100
+r128 king 12377 loc=(10,26) hp=100
+r129 king 12377 loc=(9,26) hp=100
+r130 king 12377 loc=(9,26) hp=100
+r131 king 12377 loc=(9,26) hp=100
+r132 king 12377 loc=(9,26) hp=100
+r132 TriggerTrap actor=10481 trapTeam=2 loc=908
+r133 king 12377 loc=(9,26) hp=520
+r134 CatScratch actor=1 loc=1281
+r134 king 12377 loc=(8,27) hp=520
+r135 king 12377 loc=(8,27) hp=520
+r136 king 12377 loc=(8,27) hp=520
+r137 king 12377 loc=(8,27) hp=520
+r138 king 12377 loc=(8,28) hp=520
+r138 TriggerTrap actor=11518 trapTeam=2 loc=876
+r139 king 12377 loc=(8,28) hp=520
+r139 TriggerTrap actor=13399 trapTeam=2 loc=954
+r140 king 12377 loc=(8,28) hp=520
+r141 king 12377 loc=(8,28) hp=520
+r142 king 12377 loc=(8,29) hp=520
+r143 king 12377 loc=(8,29) hp=520
+r144 king 12377 loc=(8,29) hp=520
+r145 king 12377 loc=(8,29) hp=520
+r146 CatScratch actor=2 loc=378
+r146 king 12377 loc=(8,28) hp=520
+r147 king 12377 loc=(8,28) hp=520
+r148 king 12377 loc=(8,28) hp=520
+r149 CatScratch actor=2 loc=512
+r149 TriggerTrap actor=10324 trapTeam=2 loc=699
+r149 king 12377 loc=(8,28) hp=520
+r149 TriggerTrap actor=11836 trapTeam=1 loc=742
+r150 TriggerTrap actor=10760 trapTeam=2 loc=786
+r150 king 12377 loc=(8,27) hp=520
+r151 king 12377 loc=(8,27) hp=520
+r152 king 12377 loc=(8,27) hp=520
+r153 king 12377 loc=(8,27) hp=520
+r154 TriggerTrap actor=11387 trapTeam=1 loc=829
+r154 king 12377 loc=(8,28) hp=520
+r155 king 12377 loc=(8,28) hp=520
+r156 king 12377 loc=(8,28) hp=520
+r157 TriggerTrap actor=13820 trapTeam=2 loc=785
+r157 king 12377 loc=(8,28) hp=520
+r158 king 12377 loc=(8,27) hp=520
+r158 TriggerTrap actor=12689 trapTeam=2 loc=777
+r159 TriggerTrap actor=12576 trapTeam=1 loc=822
+r159 TriggerTrap actor=11001 trapTeam=1 loc=741
+r159 king 12377 loc=(8,27) hp=520
+r160 king 12377 loc=(8,27) hp=520
+r161 king 12377 loc=(8,27) hp=520
+r162 king 12377 loc=(8,27) hp=520
+r162 TriggerTrap actor=12689 trapTeam=2 loc=777
+r163 king 12377 loc=(8,27) hp=520
+r164 king 12377 loc=(8,27) hp=520
+r165 king 12377 loc=(8,27) hp=520
+r166 king 12377 loc=(8,27) hp=520
+r167 TriggerTrap actor=13398 trapTeam=2 loc=695
+r167 king 12377 loc=(8,27) hp=520
+r168 king 12377 loc=(8,27) hp=520
+r168 TriggerTrap actor=14060 trapTeam=2 loc=784
+r169 king 12377 loc=(8,27) hp=520
+r170 king 12377 loc=(8,27) hp=520
+r171 king 12377 loc=(8,27) hp=520
+r172 king 12377 loc=(8,27) hp=520
+r173 king 12377 loc=(8,27) hp=520
+r174 king 12377 loc=(8,27) hp=520
+r175 king 12377 loc=(8,27) hp=520
+r176 king 12377 loc=(8,27) hp=520
+r176 TriggerTrap actor=13920 trapTeam=2 loc=606
+r177 king 12377 loc=(8,27) hp=520
+r178 king 12377 loc=(8,27) hp=520
+r179 king 12377 loc=(8,27) hp=520
+r180 TriggerTrap actor=10457 trapTeam=2 loc=1047
+r180 king 12377 loc=(8,27) hp=520
+r181 king 12377 loc=(8,27) hp=520
+r181 TriggerTrap actor=10987 trapTeam=2 loc=740
+r182 king 12377 loc=(8,27) hp=520
+r183 king 12377 loc=(8,27) hp=520
+r184 king 12377 loc=(8,27) hp=520
+r185 king 12377 loc=(8,27) hp=520
+r186 king 12377 loc=(8,27) hp=520
+r187 king 12377 loc=(8,27) hp=520
+r187 TriggerTrap actor=13048 trapTeam=2 loc=787
+r188 king 12377 loc=(8,27) hp=520
+r189 king 12377 loc=(8,27) hp=520
+r190 king 12377 loc=(8,27) hp=520
+r191 king 12377 loc=(8,27) hp=520
+r192 king 12377 loc=(8,27) hp=520
+r193 king 12377 loc=(8,27) hp=520
+r194 king 12377 loc=(8,27) hp=520
+r195 king 12377 loc=(8,27) hp=520
+r196 TriggerTrap actor=12508 trapTeam=1 loc=696
+r196 king 12377 loc=(8,27) hp=520
+r197 king 12377 loc=(8,27) hp=520
+r198 king 12377 loc=(8,27) hp=520
+r199 king 12377 loc=(8,27) hp=520
+r200 king 12377 loc=(8,27) hp=520
+r200 TriggerTrap actor=13334 trapTeam=2 loc=819
+r201 TriggerTrap actor=11279 trapTeam=2 loc=740
+r201 king 12377 loc=(8,27) hp=520
+r201 TriggerTrap actor=11023 trapTeam=2 loc=696
+r202 king 12377 loc=(8,27) hp=520
+r203 TriggerTrap actor=10324 trapTeam=2 loc=740
+r203 king 12377 loc=(8,27) hp=520
+r203 TriggerTrap actor=14063 trapTeam=2 loc=696
+r204 king 12377 loc=(8,27) hp=520
+r205 king 12377 loc=(8,27) hp=520
+r206 king 12377 loc=(8,27) hp=520
+r207 king 12377 loc=(8,27) hp=520
+r208 king 12377 loc=(8,27) hp=520
+r209 king 12377 loc=(8,27) hp=520
+r210 king 12377 loc=(8,27) hp=520
+r211 king 12377 loc=(8,27) hp=520
+r212 king 12377 loc=(8,27) hp=520
+r213 king 12377 loc=(8,27) hp=520
+r213 TriggerTrap actor=12243 trapTeam=2 loc=784
+r214 king 12377 loc=(8,27) hp=520
+r215 king 12377 loc=(8,27) hp=520
+r215 TriggerTrap actor=11687 trapTeam=2 loc=696
+r216 king 12377 loc=(8,27) hp=520
+r217 king 12377 loc=(8,27) hp=520
+r217 TriggerTrap actor=12999 trapTeam=1 loc=687
+r217 TriggerTrap actor=12006 trapTeam=2 loc=776
+r218 king 12377 loc=(8,27) hp=520
+r219 king 12377 loc=(8,27) hp=520
+r219 TriggerTrap actor=12243 trapTeam=2 loc=784
+r220 king 12377 loc=(8,27) hp=520
+r221 king 12377 loc=(8,27) hp=520
+r222 king 12377 loc=(8,27) hp=520
+r223 king 12377 loc=(8,27) hp=520
+r224 king 12377 loc=(8,27) hp=520
+r225 king 12377 loc=(8,27) hp=520
+r226 king 12377 loc=(8,27) hp=520
+r227 king 12377 loc=(8,27) hp=520
+r227 TriggerTrap actor=13771 trapTeam=2 loc=650
+r228 king 12377 loc=(8,27) hp=520
+r229 king 12377 loc=(8,27) hp=520
+r230 king 12377 loc=(8,28) hp=520
+r231 king 12377 loc=(8,28) hp=520
+r232 king 12377 loc=(8,28) hp=520
+r233 king 12377 loc=(8,28) hp=520
+r233 TriggerTrap actor=11479 trapTeam=2 loc=820
+r234 king 12377 loc=(8,29) hp=520
+r234 TriggerTrap actor=13771 trapTeam=2 loc=696
+r234 TriggerTrap actor=13771 trapTeam=2 loc=742
+r235 king 12377 loc=(8,29) hp=520
+r236 king 12377 loc=(8,29) hp=520
+r237 king 12377 loc=(8,29) hp=520
+r238 king 12377 loc=(9,29) hp=520
+r239 king 12377 loc=(9,29) hp=520
+r240 king 12377 loc=(9,29) hp=520
+r241 CatScratch actor=1 loc=1314
+r241 king 12377 loc=(9,29) hp=500
+r242 king 12377 loc=(10,28) hp=500
+r242 TriggerTrap actor=12439 trapTeam=2 loc=784
+r243 king 12377 loc=(10,28) hp=500
+r244 CatScratch actor=1 loc=1314
+r244 king 12377 loc=(10,28) hp=480
+r245 CatScratch actor=2 loc=755
+r245 king 12377 loc=(10,28) hp=480
+r246 king 12377 loc=(11,27) hp=480
+r247 CatScratch actor=1 loc=1269
+r247 king 12377 loc=(11,27) hp=480
+r248 king 12377 loc=(11,27) hp=480
+r249 king 12377 loc=(11,27) hp=480
+r250 king 12377 loc=(12,26) hp=480
+r251 CatScratch actor=2 loc=757
+r251 king 12377 loc=(12,26) hp=480
+r252 king 12377 loc=(12,26) hp=480
+r253 king 12377 loc=(12,26) hp=480
+r254 king 12377 loc=(13,26) hp=480
+r255 king 12377 loc=(13,26) hp=480
+r256 king 12377 loc=(13,26) hp=480
+r257 king 12377 loc=(13,26) hp=480
+r258 king 12377 loc=(14,26) hp=480
+r259 king 12377 loc=(14,26) hp=480
+r260 king 12377 loc=(14,26) hp=480
+r261 king 12377 loc=(14,26) hp=480
+r262 king 12377 loc=(15,26) hp=480
+r263 king 12377 loc=(15,26) hp=480
+r264 king 12377 loc=(15,26) hp=480
+r265 CatScratch actor=1 loc=1319
+r265 king 12377 loc=(15,26) hp=480
+r266 king 12377 loc=(16,27) hp=480
+r267 king 12377 loc=(16,27) hp=480
+r268 CatScratch actor=1 loc=1231
+r268 CatScratch actor=2 loc=887
+r268 king 12377 loc=(16,27) hp=460
+r269 king 12377 loc=(16,27) hp=460
+r270 king 12377 loc=(17,27) hp=460
+r271 CatScratch actor=1 loc=1231
+r271 king 12377 loc=(17,27) hp=440
+r272 king 12377 loc=(17,27) hp=440
+r273 CatScratch actor=2 loc=838
+r273 king 12377 loc=(17,27) hp=440
+r274 CatScratch actor=1 loc=1227
+r274 king 12377 loc=(17,27) hp=440
+r275 king 12377 loc=(18,28) hp=440
+r276 king 12377 loc=(18,28) hp=440
+r277 king 12377 loc=(18,28) hp=440
+r278 king 12377 loc=(18,28) hp=440
+r279 CatScratch actor=2 loc=750
+r279 king 12377 loc=(19,28) hp=440
+r280 king 12377 loc=(19,28) hp=440
+r281 king 12377 loc=(19,28) hp=440
+r282 king 12377 loc=(19,28) hp=440
+r283 king 12377 loc=(20,29) hp=440
+r284 king 12377 loc=(20,29) hp=440
+r285 king 12377 loc=(20,29) hp=440
+r286 king 12377 loc=(20,29) hp=440
+r287 CatScratch actor=1 loc=1232
+r287 king 12377 loc=(21,29) hp=440
+r288 king 12377 loc=(21,29) hp=440
+r289 king 12377 loc=(21,29) hp=440
+r290 king 12377 loc=(21,29) hp=440
+r291 king 12377 loc=(22,30) hp=440
+r292 king 12377 loc=(22,30) hp=440
+r293 king 12377 loc=(22,30) hp=440
+r294 king 12377 loc=(22,30) hp=440
+r295 king 12377 loc=(23,31) hp=440
+r296 king 12377 loc=(23,31) hp=440
+r297 CatScratch actor=1 loc=1190
+r297 king 12377 loc=(23,31) hp=440
+r298 king 12377 loc=(23,31) hp=440
+r299 king 12377 loc=(24,32) hp=440
+r300 CatScratch actor=2 loc=834
+r300 king 12377 loc=(24,32) hp=440
+r301 king 12377 loc=(24,32) hp=440
+r302 king 12377 loc=(24,32) hp=440
+r303 CatScratch actor=1 loc=1326
+r303 CatScratch actor=2 loc=831
+r303 king 12377 loc=(25,33) hp=440
+r304 king 12377 loc=(25,33) hp=440
+r305 king 12377 loc=(25,33) hp=440
+r306 CatScratch actor=2 loc=918
+r306 king 12377 loc=(25,33) hp=440
+r307 king 12377 loc=(26,34) hp=440
+r308 king 12377 loc=(26,34) hp=440
+r309 king 12377 loc=(26,34) hp=440
+r310 king 12377 loc=(26,34) hp=440
+r311 king 12377 loc=(27,35) hp=440
+r312 king 12377 loc=(27,35) hp=440
+r313 king 12377 loc=(27,35) hp=440
+r314 king 12377 loc=(27,35) hp=440
+r315 king 12377 loc=(28,36) hp=440
+r316 king 12377 loc=(28,36) hp=440
+r317 king 12377 loc=(28,36) hp=440
+r318 king 12377 loc=(28,36) hp=440
+r319 CatScratch actor=1 loc=1643
+r319 king 12377 loc=(29,37) hp=440
+r320 king 12377 loc=(29,37) hp=440
+r321 king 12377 loc=(29,37) hp=440
+r322 king 12377 loc=(29,37) hp=440
+r323 king 12377 loc=(30,38) hp=440
+r324 king 12377 loc=(30,38) hp=440
+r325 king 12377 loc=(30,38) hp=440
+r326 king 12377 loc=(30,38) hp=440
+r327 king 12377 loc=(31,39) hp=440

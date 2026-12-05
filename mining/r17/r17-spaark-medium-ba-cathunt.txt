@@ -1,0 +1,117 @@
+# file=SPAARK-vs-bossbot-on-DefaultMedium-ba.bc26 teamA=SPAARK teamB=bossbot map=DefaultMedium rounds=346 winner=A
+# cats=2 ratsEver=94 kings=2 catDeaths=0
+# catActions: pounce=0 scratch=21 feed=0 feedTargets=0
+## Q1 cat movement (per cat: rounds, pathLen, netDisp, roundsMoved, meanNearRat, firstHalfMean, secondHalfMean, fracMovesClosing)
+cat 1 rounds=346 pathLen=150.1 netDisp=3.6 movedRounds=122 start=(13,39) end=(15,36)
+cat 2 rounds=346 pathLen=148.9 netDisp=3.6 movedRounds=121 start=(30,4) end=(28,7)
+# aggregate minCatRatDist: firstHalfMean=4.94 secondHalfMean=4.47
+# roundsWithCat<=2.5ofRat: 78/346 roundsWithCat<=3.0ofKing: 0/346
+## Q2 king HP drops (kingId, round, hpBefore->hpAfter, drop, minCatDistThatRound)
+king 4 r94 600->550 drop=50 minCatDist=8.0
+king 4 r135 550->528 drop=22 minCatDist=9.9
+king 4 r163 528->502 drop=26 minCatDist=16.6
+king 4 r297 502->402 drop=100 minCatDist=11.0
+king 4 r320 402->352 drop=50 minCatDist=13.4
+king 4 r325 352->342 drop=10 minCatDist=13.9
+king 4 r326 342->322 drop=20 minCatDist=13.9
+king 4 r327 322->302 drop=20 minCatDist=13.9
+king 4 r328 302->182 drop=120 minCatDist=13.4
+king 4 r329 182->172 drop=10 minCatDist=13.4
+king 4 r330 172->162 drop=10 minCatDist=13.4
+king 4 r331 162->152 drop=10 minCatDist=13.4
+king 4 r332 152->132 drop=20 minCatDist=13.4
+king 4 r333 132->122 drop=10 minCatDist=13.9
+king 4 r334 122->112 drop=10 minCatDist=13.9
+king 4 r335 112->102 drop=10 minCatDist=14.6
+king 4 r336 102->92 drop=10 minCatDist=14.6
+king 4 r337 92->82 drop=10 minCatDist=15.5
+king 4 r338 82->72 drop=10 minCatDist=15.5
+king 4 r339 72->62 drop=10 minCatDist=16.5
+king 4 r340 62->52 drop=10 minCatDist=16.5
+king 4 r341 52->42 drop=10 minCatDist=16.1
+king 4 r342 42->32 drop=10 minCatDist=16.1
+king 4 r343 32->22 drop=10 minCatDist=16.6
+king 4 r344 22->12 drop=10 minCatDist=16.6
+king 4 r345 12->2 drop=10 minCatDist=17.1
+king 4 r346 2->-8 drop=10 minCatDist=17.1
+# kingHpDrops total=27 withCat<=3.0: 0
+## Q3 rat deaths (ratId, team, lastSeenRound, lastX, lastY, minCatDistAtLastSeen)
+rat 13184 team=1 lastSeen=r235 (33,14) minCatDist=2.2
+rat 12547 team=1 lastSeen=r291 (21,15) minCatDist=3.2
+rat 12167 team=2 lastSeen=r65 (8,13) minCatDist=14.1
+rat 11145 team=2 lastSeen=r301 (10,21) minCatDist=12.5
+rat 10121 team=1 lastSeen=r247 (13,20) minCatDist=10.8
+rat 13835 team=1 lastSeen=r35 (17,14) minCatDist=20.6
+rat 11403 team=2 lastSeen=r44 (13,13) minCatDist=20.9
+rat 11019 team=2 lastSeen=r103 (12,15) minCatDist=14.0
+rat 12939 team=2 lastSeen=r122 (20,22) minCatDist=6.7
+rat 10127 team=1 lastSeen=r138 (17,15) minCatDist=7.2
+rat 12050 team=2 lastSeen=r140 (16,14) minCatDist=7.8
+rat 12439 team=2 lastSeen=r284 (12,21) minCatDist=7.2
+rat 10009 team=1 lastSeen=r204 (10,24) minCatDist=13.3
+rat 12315 team=2 lastSeen=r292 (8,21) minCatDist=14.3
+rat 12956 team=2 lastSeen=r216 (21,18) minCatDist=19.2
+rat 13084 team=2 lastSeen=r301 (12,16) minCatDist=10.0
+rat 11550 team=2 lastSeen=r234 (14,18) minCatDist=14.8
+rat 12831 team=1 lastSeen=r163 (29,7) minCatDist=2.2
+rat 12576 team=1 lastSeen=r146 (12,13) minCatDist=10.8
+rat 12192 team=1 lastSeen=r231 (35,16) minCatDist=4.1
+rat 13091 team=1 lastSeen=r80 (8,17) minCatDist=8.9
+rat 10277 team=1 lastSeen=r62 (10,14) minCatDist=14.0
+rat 10406 team=2 lastSeen=r133 (9,23) minCatDist=17.0
+rat 11687 team=1 lastSeen=r235 (9,30) minCatDist=2.2
+rat 12587 team=1 lastSeen=r262 (28,16) minCatDist=3.0
+rat 13613 team=2 lastSeen=r246 (10,22) minCatDist=7.6
+rat 13231 team=1 lastSeen=r284 (13,16) minCatDist=11.4
+rat 12080 team=1 lastSeen=r109 (23,27) minCatDist=1.4
+rat 12593 team=2 lastSeen=r79 (11,18) minCatDist=7.1
+rat 10931 team=2 lastSeen=r54 (33,10) minCatDist=1.0
+rat 11315 team=2 lastSeen=r265 (12,20) minCatDist=7.0
+rat 10423 team=1 lastSeen=r99 (23,27) minCatDist=4.0
+rat 11836 team=2 lastSeen=r316 (15,16) minCatDist=8.5
+rat 12861 team=1 lastSeen=r41 (13,11) minCatDist=23.1
+rat 12866 team=2 lastSeen=r165 (17,18) minCatDist=15.6
+rat 14019 team=2 lastSeen=r99 (10,14) minCatDist=15.8
+rat 11459 team=2 lastSeen=r108 (21,16) minCatDist=3.0
+rat 12867 team=1 lastSeen=r236 (15,17) minCatDist=13.4
+rat 13895 team=2 lastSeen=r64 (26,22) minCatDist=15.0
+rat 12999 team=1 lastSeen=r242 (16,19) minCatDist=12.0
+rat 11336 team=1 lastSeen=r125 (19,7) minCatDist=8.9
+rat 12234 team=1 lastSeen=r265 (14,29) minCatDist=2.8
+rat 12110 team=2 lastSeen=r202 (13,29) minCatDist=9.4
+rat 10704 team=2 lastSeen=r174 (18,19) minCatDist=20.0
+rat 11217 team=2 lastSeen=r63 (7,11) minCatDist=17.1
+rat 13649 team=1 lastSeen=r181 (16,17) minCatDist=19.8
+rat 12626 team=1 lastSeen=r291 (22,28) minCatDist=3.2
+rat 12243 team=1 lastSeen=r303 (11,16) minCatDist=12.0
+rat 10324 team=2 lastSeen=r224 (22,18) minCatDist=16.6
+rat 13399 team=1 lastSeen=r116 (34,11) minCatDist=14.6
+rat 10330 team=2 lastSeen=r235 (14,18) minCatDist=14.8
+rat 10458 team=1 lastSeen=r230 (16,18) minCatDist=17.5
+rat 12634 team=2 lastSeen=r298 (5,21) minCatDist=17.1
+rat 12508 team=1 lastSeen=r70 (13,24) minCatDist=3.2
+rat 13022 team=1 lastSeen=r331 (11,13) minCatDist=11.7
+rat 14048 team=1 lastSeen=r165 (18,18) minCatDist=14.9
+rat 13921 team=2 lastSeen=r90 (6,21) minCatDist=10.8
+rat 12643 team=1 lastSeen=r184 (12,12) minCatDist=19.7
+rat 10597 team=2 lastSeen=r94 (13,16) minCatDist=11.7
+rat 12646 team=2 lastSeen=r241 (15,20) minCatDist=10.6
+rat 10987 team=2 lastSeen=r133 (17,17) minCatDist=7.2
+rat 11115 team=2 lastSeen=r149 (22,19) minCatDist=12.0
+rat 14060 team=2 lastSeen=r177 (15,18) minCatDist=21.2
+rat 12398 team=2 lastSeen=r177 (9,28) minCatDist=12.6
+rat 10865 team=1 lastSeen=r81 (29,19) minCatDist=3.6
+rat 12274 team=1 lastSeen=r102 (11,16) minCatDist=15.0
+rat 13043 team=1 lastSeen=r280 (14,16) minCatDist=11.0
+rat 13684 team=2 lastSeen=r30 (20,12) minCatDist=17.1
+rat 13433 team=2 lastSeen=r50 (35,11) minCatDist=1.4
+rat 13561 team=2 lastSeen=r295 (12,19) minCatDist=9.8
+rat 11001 team=2 lastSeen=r74 (9,18) minCatDist=7.2
+rat 11897 team=2 lastSeen=r252 (12,20) minCatDist=11.2
+rat 11387 team=1 lastSeen=r137 (13,24) minCatDist=15.0
+rat 14075 team=2 lastSeen=r263 (11,21) minCatDist=6.1
+rat 13435 team=1 lastSeen=r246 (10,22) minCatDist=7.6
+rat 13820 team=2 lastSeen=r174 (17,20) minCatDist=20.4
+rat 13693 team=2 lastSeen=r49 (11,14) minCatDist=17.5
+rat 11518 team=1 lastSeen=r108 (21,16) minCatDist=3.0
+# ratDeaths total=78 withCat<=2.5AtLastSeen: 6

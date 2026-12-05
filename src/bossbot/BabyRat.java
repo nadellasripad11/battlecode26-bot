@@ -37,6 +37,7 @@ public class BabyRat {
         G.updateTeamCounts();
         G.state = StateUpdater.decide();
 
+
         // Assembling a king: only fight when an enemy is adjacent or a cat
         // is right on top of us, or the ring never fills.
         boolean assembling = G.state == G.BUILD_KING && G.formLoc != null &&
@@ -141,6 +142,27 @@ public class BabyRat {
         // most enemies, ratnap-direction override first. Replaces the old
         // face-nearest-enemy rule.
         if (G.nearestEnemy != null) Micro.faceDefensively();
+
+        // M95 post-trade station transfer (round >= 300 only). A rat
+        // already within transfer range (dist^2 <= 9) of a king, carrying
+        // raw cheese, hands it over — then runs its normal state
+        // behaviour. No trip, no state change, no movement or bite
+        // displaced (micro above already returned when an enemy was in
+        // bite range). The kill game ends at r245, so the r300 gate
+        // cannot touch it by construction.
+        if (G.roundNum >= 300) {
+            int m95raw = G.rc.getRawCheese();
+            if (m95raw > 0) {
+                MapLocation m95king = G.nearestKingLoc();
+                if (m95king != null && G.myLoc.distanceSquaredTo(m95king) <= 9) {
+                    MapLocation m95dest = (G.nearestAllyKing != null)
+                        ? G.nearestAllyKing.location : m95king;
+                    if (G.rc.canTransferCheese(m95dest, m95raw)) {
+                        G.rc.transferCheese(m95dest, m95raw);
+                    }
+                }
+            }
+        }
 
         // 5. Behaviour for the decided state.
         G.diagNavTurns++;

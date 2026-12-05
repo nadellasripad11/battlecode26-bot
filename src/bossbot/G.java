@@ -94,6 +94,16 @@ public class G {
     // turn per robot), so the shared attack target stopped propagating.
     // Counts are sensed-only again (Phase 1 behavior, gateway 4-6, restored
     // exactly by determinism). Presence send removed from Micro as well.
+    // REVERTED Phase 2 (2026-12-03 ~20:56 EST): the Presence network
+    // regressed the gateway 4-6 -> 3-7. Likely mechanism: in micro the
+    // Presence squeak displaced the SQ_ENEMY rally squeak (one squeak per
+    // turn per robot), so the shared attack target stopped propagating.
+    // Counts are sensed-only again (Phase 1 behavior, gateway 4-6, restored
+    // exactly by determinism). Presence send removed from Micro as well.
+    // M75 (round 25) re-enabled squeak counts via a slot-safe mesh send —
+    // DEAD: kill lost (finalsbot L r366), Small net -89 rounds, GST
+    // Medium ab -34. True counts make rats fight MORE cautiously, and
+    // cautious = passive = the mass grinds you down. Back to sensed-only.
     public static boolean countsFromSqueaks = false;
     public static int teamAllies = 0, teamAllyHP = 0, teamEnemies = 0, teamEnemyHP = 0;
     public static int teamDiff = 0;

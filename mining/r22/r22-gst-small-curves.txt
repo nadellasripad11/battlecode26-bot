@@ -1,0 +1,21 @@
+# file=bossbot-vs-Version41-on-DefaultSmall-ab.bc26 teamA=bossbot teamB=Version41 map=DefaultSmall rounds=131 winner=B
+round,transA,transB,kingsA,kingsB,babiesA,babiesB,catA,catB,ratTrapsA,ratTrapsB,catTrapsA,catTrapsB
+1,0,0,24881,24881,1,1,0,0,0,0,0,0
+25,20,65,18601,20791,16,16,0,20,8,0,0,0
+50,40,245,11501,18431,15,15,0,30,10,0,0,0
+75,40,405,5551,12841,15,16,0,60,8,1,0,0
+100,40,605,1051,9741,7,16,0,60,12,0,0,0
+125,40,865,351,9231,0,16,0,60,4,2,0,0
+131,40,905,230,9331,0,16,0,70,4,2,0,0
+# file=Version41-vs-bossbot-on-DefaultSmall-ba.bc26 teamA=Version41 teamB=bossbot map=DefaultSmall rounds=225 winner=A
+round,transA,transB,kingsA,kingsB,babiesA,babiesB,catA,catB,ratTrapsA,ratTrapsB,catTrapsA,catTrapsB
+1,0,0,24881,24881,1,1,0,0,0,0,0,0
+25,40,20,19321,18001,16,14,30,0,0,9,0,0
+50,298,40,18931,13701,16,16,100,0,2,7,0,0
+75,488,60,17031,10351,16,16,110,0,2,9,0,0
+100,688,80,14791,6851,16,14,170,0,4,9,0,0
+125,908,100,12671,3351,16,10,170,0,3,8,0,0
+150,1028,100,10571,451,16,4,170,0,4,1,0,0
+175,1308,100,12711,11,16,0,170,0,3,1,0,0
+200,1516,100,14291,11,16,0,170,0,3,1,0,0
+225,1716,100,15791,10,16,0,170,0,3,1,0,0

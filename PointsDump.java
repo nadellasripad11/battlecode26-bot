@@ -315,6 +315,18 @@ public class PointsDump {
             return new TriggerTrap().__assign(actionTarget(turn, j), bb(turn));
         }
 
+        public static CatScratch catScratchAt(Turn turn, int j) throws Exception {
+            return new CatScratch().__assign(actionTarget(turn, j), bb(turn));
+        }
+
+        public static ThrowRat throwRatAt(Turn turn, int j) throws Exception {
+            return new ThrowRat().__assign(actionTarget(turn, j), bb(turn));
+        }
+
+        public static CatFeed catFeedAt(Turn turn, int j) throws Exception {
+            return new CatFeed().__assign(actionTarget(turn, j), bb(turn));
+        }
+
         public static UpgradeToRatKing upgradeAt(Turn turn, int j) throws Exception {
             return new UpgradeToRatKing().__assign(actionTarget(turn, j), bb(turn));
         }

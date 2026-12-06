@@ -946,3 +946,356 @@ Parent: test on small screens (a few games vs the relevant winner/map) alongside
 - **Screen 17 (tag -b2s17) — 1-9, gate 10/10 PASS, FAILED on the bar — S3 DEAD, REVERTED.** GST 149/170 (s14: 122/142), SPAARK 137/178 (s14: 166/155), sprint 204/201 (s14: 300/267), usquals 173/227 (s14: 181/207); finalsbot Large ab L r344 (s14: L r344 EXACT), benchbot Medium ab W r2000pts HELD EXACTLY. Net Small vs s14 -101; no win, no +100 (best +28 GST ba). Autopsy (sprint ab, FORT2 + CurveDump + DebugActions): GST improved (+55) but sprint collapsed (-162). Bank lifted early (cheese 457@r125 vs s14's 37) yet trans FLATLINED at 130 after r125 — the blob sat defending the king (babies10=14 at the king, 10 tiles from the mine) and starved together (king HP 600→80, cheese 752→77 by r200, babies 16→6 r175-200). Our attacks 40 vs sprint's 14 in r75-204 — the attack gap is NOT the binding constraint here; the armies barely met (one of our rats spent r170-182 biting a CAT). New loss shape: the blob abandons the mine to defend the king and starves in a defensive crouch. Radius is not the lever. Design in design/rewrite-design.md §10. Next: screen 18 S4 second rally mine. DIAGNOSED BUT NOT QUEUED (for Sripad's call, do not build unilaterally): DEFEND-release — when SOS is active but no enemy is sensed near the king, rats should MARCH (re-harvest) instead of sitting in DEFEND; the hair-trigger SOS pins the blob at the king while the mine sits unharvested.
 - **Screen 18 (tag -b2s18) — 1-9, gate 10/10 PASS, FAILED on the bar — S4 DEAD, REVERTED.** GST 119/189 (s14: 122/142), SPAARK 122/127 (s14: 166/155), sprint 262/225 (s14: 300/267), usquals 181/203 (s14: 181/207); finalsbot Large ab L r339 (s14: L r344), benchbot Medium ab W r2000pts HELD. Net Small vs s14 -112; no win, no +100 (best +47 GST ba). Autopsy (GST ab, CurveDump + FORT2): the split ENGAGED (babies10=9 at r50-100 — the blob was in two pieces) but trans barely moved (75 total vs s14's ~55, vs GST's 700) and each sub-blob lost alone to GST's 16 mass (babiesA 12→1 by r119, king dead r119). Splitting a losing mass loses twice. REVERT VERIFIED: clean compile + benchbot Medium ab W r2000pts reproduced exactly (gate PASS, babies@r25=20, cheese@r200=260) — src/bossbot2 is back to the screen-14 (set #7) build.
 - **QUEUE EXHAUSTED (2026-12-05 ~18:00 EST).** The §9/§11 queue is now exhausted with data. Screened dead on the rewrite, all vs the s14 baseline: S1 all-hands king defence (-161), S2 dry-trigger 10 (-106), S3 Small radius 4 (-101), S4 second rally mine (-112). Closed without a rebuild, with data: Sustain/M41 (died 0-4 on the old base with the same collapse shape; the s17 bank data shows the spawn gate is not the constraint — the army reaches 16 and the bank starves, so a respawn trigger that presumes a rich bank never fires); 2nd-king tuning (never forms on Small before the king dies — not a Small lever); cat play (r1700+, Small games end by r300); trap pre-lay (M67 proved ~1 trigger/game on the old base). Best remains the screen-14 build: set #7 18/100, bossbot2 all-time 42/200 = 21.0%. DIAGNOSED BUT NOT QUEUED — DEFEND-release (when SOS is active but no enemy is sensed near the king, rats should MARCH/re-harvest instead of sitting in DEFEND; the hair-trigger SOS pins the blob at the king while the mine sits unharvested — the s17 starvation shape): needs Sripad's call before any build. No further screens until he decides. src/bossbot untouched (frozen), results-boss.csv 1674 rows, results-boss2.csv 200 rows, no push made (owed: set #7 records, only on his tap).
+- **REWRITE BUILDER ROUND 3 (2026-12-05 ~21:41–23:10 EST) — RESUME after Sripad's "keep going bro dont stop" (21:37 EST). DEFEND-release first, Small combat first. Eight screens, ALL DEAD, all reverted bit-for-bit (each revert verified by benchbot Medium ab W r2000pts reproduction). No screen passed the bar → no Small validation set, no set #8. bossbot2 best stays set #6, 24/100; all-time 42/200 = 21.0%.**
+- **Screen 19 (tag -b2s19) — 1-9, gate 10/10 PASS, FAILED on the bar — D1 DEFEND-release DEAD, REVERTED.** Design: design/d1-defend-release-design.md. The pin, read firsthand: decide()'s DEFEND clause is dead code (defendForcedUntil never assigned); the real pin is BabyRat step 2b (screen-9 M1 SOS defence), and the SOS is hair-trigger (any enemy/cat within 16, re-set every turn). D1 gated the walk (r≥100; no enemy within 5 of the king; HP>200; ≥8 allied rats sensed). GST 122/142 EXACT (s14), SPAARK 166/155 EXACT, sprint 288/267 (s14: 300/267, −12), usquals 181/185 (s14: 181/207, −22); finalsbot Large ab L r344 EXACT; benchbot Medium ab W r967 by king destruction (s14: W r2000pts — win HELD in a much better shape). Net Small vs s14 −34. Autopsy: the mechanism ENGAGED (sprint ab trans 135@r100 → 295@r150 → 530@r200 → 630; benchbot trans 5020 total, army held 16, 2nd king formed) but on Small the extra trans does NOT convert (sprint ab army still collapsed 18→13→9→4 r100–288; attack gap persists: us 30 vs sprint 79). D1's harvest gain (~3.2/round vs GST ~6/round) is too small to close it.
+- **Screen 20 (tag -b2s20) — 1-9, gate 10/10 PASS, FAILED on the bar — E2 fight-phase spawn DEAD (neutral no-op), REVERTED.** Design: design/e2-fight-phase-spawn-design.md. Distress floor 600→150, Small-only. GST 122/142 EXACT, SPAARK 166/155 EXACT, sprint 300/267 EXACT, usquals 181/199 (s14: 181/207, +18); finalsbot Large ab L r346 (s14: L r344, +2); benchbot Medium ab W r2000pts HELD EXACTLY. Net Small vs s14 +18 — one game wobbling, the rest bit-for-bit. Autopsy: the mechanism barely engaged — the bank falls through the 150–650 window in ~25 rounds, buying ~1–2 rats. The window is too narrow to matter.
+- **Screen 21 (tag -b2s21) — 1-9, gate 10/10 PASS, FAILED on the bar — E3 early 2nd king DEAD (no-op), REVERTED.** Design: design/e3-early-second-king-design.md. Formation gates lowered Small-only (cheese 1550→650, cost 64.8→45) + harvest-mine assembly bonus. GST 122/142 EXACT, SPAARK 166/155 EXACT, sprint 300/267 EXACT, usquals 181/199 (s14: 181/207, +18); finalsbot Large ab L r344 EXACT; benchbot Medium ab W r870 by king destruction (s14: W r2000pts — win HELD in a better shape; the ungated +500 bonus changed the Medium game). Net Small vs s14 +18 (noise). Autopsy: the gates NEVER opened — TEMP-print probe ([E3-PROBE] in manageFormation) printed ZERO times; gate output kingsSeen=[3,4] in all Small games. The bank never reaches 650 while cost ≥ 45 at r≥100 (usquals ab bank 1025@r75 → 425@r100 — the round gate blocks while the bank is deep, the cheese gate blocks once it opens). The deadlock is real.
+- **C38 — CROSS-BUILD NOISE (2026-12-05 ~22:00 EST, updated ~22:55 EST).** Games are deterministic PER BUILD, but a build differing only in never-executed code can shift an individual game by ~2–20 rounds: s20 finalsbot 344→346 (E2 cannot affect Large); s20/s21/s22/s24/s25 usquals ab 181→199 with IDENTICAL CurveDump curves at every 25-round sample, while the pure s14 build re-run gives r181 twice and variant builds give r199. Our robots NEVER exceed the bytecode limit (0 in all s14/s21 logs — the BYTECODE EXCEEDED lines are the OPPONENT's robots), so this is not our truncation; mechanism unknown, likely engine RNG seeded per build (unverified). Updated: the E6 TEMP-probe build (E6 + a print statement, nothing else) played usquals ab Small and WON W r2000pts — the first Small win vs a winner bot on the rewrite — with a 2nd king FORMED (kings=2 by r225) and the bank deep all game (cheese 2047@r75, 1352@r200), 0 BYTECODE EXCEEDED in the probe log, while the screen build lost the same matchup r199. Magnitude is now up to a FULL WIN FLIP in knife's-edge games. RULE: single-game deltas under ~25 rounds are NOISE; judge screens by the pass bar (net Small +100 or a win) + firing diagnostics, never by single games; a probe build's game is NOT a screen result.
+- **Screen 22 (tag -b2s22) — 1-9, gate 10/10 PASS, FAILED on the bar — E4 bank conservation DEAD (no-op), REVERTED.** Design: design/e4-bank-conservation-design.md. Distress floor 600→1200 before r100, Small-only. GST 122/142 EXACT, SPAARK 166/155 EXACT, sprint 300/267 EXACT, usquals 181/199 (s14: 181/207, +18 — the same C38 noise game); finalsbot Large ab L r346 (s14: L r344, +2, noise); benchbot Medium ab W r2000pts HELD EXACTLY. Net Small vs s14 +18 (noise). Autopsy (CurveDump): the falsifier FAILED — bank@r100 is 790 in sprint ab and 425 in usquals ab, IDENTICAL to s19/s20. The distress floor barely engaged: the r50–100 bleed is cost-clause spawns + trap churn + upkeep, not distress spawning. E4 targeted the wrong spend.
+- **Screen 23 (tag -b2s23) — 0-10, gate 10/10 PASS, FAILED on the bar — E5 opening foragers DEAD (regression), REVERTED.** Design: design/e5-opening-foragers-design.md. First-wave rats forage DISPERSED (assigned mine = mines[myID % mineCount]) for r1–50, then converge to the blob. GST 171/79 (s14: 122/142 — ab +49, ba −63), SPAARK 164/63 (s14: 166/155 — ba −92), sprint 306/270 (s14: 300/267), usquals 176/177 (s14: 181/207); finalsbot Large ab L r359 (s14: L r344, +15); benchbot Medium ab L r1785 — THE CANARY WIN IS LOST. Net Small vs s14 −134. Autopsy (CurveDump): ba side babies@r50 9 (GST) / 6 (SPAARK) — early wipe, M73's shape; trans flat 20 all game. ab side trans@r100 60 (s14: ~55) — NO gain; babies held 12–14. Root cause: MINE KNOWLEDGE is the bottleneck, not the marching — early on rats know ~1 mine (the rally mine), so myID % mineCount clusters them all on one mine (no dispersion at all on ab), and on ba the few known mines are toward the enemy, so rats walk into GST's foragers and die.
+- **Screen 24 (tag -b2s24) — 1-9, gate 10/10 PASS, FAILED on the bar — E6 early formation window DEAD (no-op), REVERTED.** Design: design/e6-early-formation-window-design.md. Round gate 100→75, Small-only, WITH E3's lowered gates (cheese 650, cost 45) + harvest-mine bonus (Small-gated this time). GST 122/142 EXACT, SPAARK 166/151 (s14: 166/155, +4), sprint 300/267 EXACT, usquals 181/199 (s14: 181/207, +18 — the same C38 noise game); finalsbot Large ab L r346 (s14: L r344, +2, noise); benchbot Medium ab W r870 by king destruction (s14: W r2000pts — win HELD in a better shape; E6 is fully Small-gated, so the Medium change is C38 noise). Net Small vs s14 +22 (noise). Autopsy: kingsSeen=[3,4] in ALL Small screen games — no 2nd king ever formed. Elimination (s24 usquals ab curve identical to s20's): at r75 the cheese gate passes (bank 1025 → 975 ≥ 650), the cost gate passes (19 rats → cost 50 ≥ 45), the round gate passes (75 ≥ 75), clear3x3/nearKing pass for the rally mine by construction — so the remaining blockers are (a) knownMines ≤ 2 at r75 and/or (b) threatOf > 60 at the rally mine (enemy swarm at the king, 7.8 tiles away).
+- **Screen 25 (tag -b2s25) — 1-9, gate 10/10 PASS, FAILED on the bar — E7 formation unblock DEAD (no-op), REVERTED.** Design: design/e7-formation-unblock-design.md. On top of E6: knownMines gate >2×kings → >kings on Small (2 known mines suffice) + threatOf > 60 rejection skipped for the harvest mine on Small. GST 122/142 EXACT, SPAARK 166/151 (s14: 166/155, +4), sprint 300/267 EXACT, usquals 181/199 (s14: 181/207, +18 — the same C38 noise game); finalsbot Large ab L r346 (s14: L r344, +2, noise); benchbot Medium ab W r870 by king destruction (s14: W r2000pts — win HELD, identical r870 as s24). Net Small vs s14 +22 (noise, identical to s24). Autopsy: kingsSeen=[3,4] in ALL Small screen games — no 2nd king formed even with both candidate blockers removed. maxKings is 5 before r1200 (NOT the blocker — verified in code). Remaining hypotheses: (a) knownMines is still 1 at r75 (only the rally mine known); (b) formLoc sets but assembly never completes (7+ allies in the 3x3 for 30 rounds while under attack); (c) G.harvestMineLoc is null on the king, so the threat exemption never applies. Distinguishing needs a probe, and probing changes the game (C38 catch-22). Formation path: three consecutive no-fires (E3, E6, E7) — CLOSED for good on Small unless a new diagnostic insight arrives. Do NOT re-run formation variants.
+- **Screen 26 (tag -b2s26) — 1-9, gate 10/10 PASS, FAILED on the bar — E8 mine scouts DEAD, REVERTED.** Design: design/e8-mine-scouts-design.md. 2 scouts (myID % 8 == 0) walk an exploration tour in the opening (centre r<25, opposite corner r25–75) to discover mines. GST 166/187 (s14: 122/142 — ab +44, ba +45), SPAARK 143/161 (s14: 166/155 — ab −23, ba +6), sprint 260/251 (s14: 300/267 — net −56), usquals 166/193 (s14: 181/207 — net −29); finalsbot Large ab L r331 (s14: L r344, +13); benchbot Medium ab W r1240 by king destruction (s14: W r2000pts — win HELD in a better shape). Net Small vs s14 −13. Autopsy (CurveDump): the falsifier FAILED on both legs — trans@r100 40 (GST ab) and 120 (SPAARK ab), bar 200; babies@r50 8 in SPAARK ab, bar ≥ 12. GST ab's army reached 21@r75 and survived +44 rounds longer, but trans did NOT rise — survival noise, not the mechanism. Sustain spawn (M18) considered and REJECTED without building: its rich branch needs bank > ~1700 and its poor branch (cheese/100+25) is stricter than our cost clause (≤36) at our bank levels — it would spawn LESS, not more; its value comes from SPAARK's deep bank, the same upstream bottleneck E8 failed to fix.
+- **QUEUE EXHAUSTED, round 3 closed (2026-12-05 ~23:10 EST).** Eight screens, all dead, all reverted. No screen passed the bar → no Small validation set, no set #8. bossbot2 best stays set #6, 24/100; all-time 42/200 = 21.0%. src/bossbot2 = pure screen-14 build (benchbot W r2000pts reproduced 8× this round); src/bossbot/ and results-boss.csv untouched; results-boss2.csv still 200 rows. Remaining ideas ruled out on data already in hand: return threshold 20→40 (trip size — addresses no measured gap), asymmetric 13/3 detachment (E5's mine-knowledge finding), Sustain spawn (needs a deep bank we don't have). Next step needs Sripad's call: a genuinely new direction (not another screen in these families) or stop and bank 24/100.
+
+## Rewrite builder round 4 (2026-12-05 ~22:35 EST) — NEW DIRECTION: mine knowledge → trans → bank
+- **Brief (Sripad 22:35 EST: "keep going new direction").** Genuinely new direction, not another screen in the dead families. Attack the measured bottleneck from round 3: mine knowledge → trans → bank (trans@r100 80–135 vs opponents' 170–500). C38 lead: the probe win proves the formation path is REAL when the bank stays deep — so keep the bank deep so formation can happen; the lever is mine knowledge, not spawn math.
+- **TEMP probe (round 4, before designing).** [ATLAS] baby prints + king [FORT2] on ONE GST Small ab game, s14 build — reproduced the s14 baseline EXACTLY (L r122). **The atlas COMPLETES — knowledge is NOT the bottleneck:** baby mines=1/shared=1 at r25, 3/3 at r50, 4/4 at r100; king mines=4/shared=4/sym=1 by r75. E8's premise ("team only knows one mine early") was wrong; E6's elimination ("knownMines ≤ 2 at r75") is also wrong for the king — manageFormation's knownMines = 4 at r75, so the formation gate passed; the remaining E6 blocker was threatOf > 60 at the rally mine (or the assembly itself), not knowledge. **The harvest NEVER rotates — rotation is the bottleneck:** harvest=[10,19] at r25, r50, r100; rally=[10,19] at r75, r100; baby dryR=0–2, king dry=0–3 the whole game. The 20-round dry trigger NEVER comes close to firing — cheese spawns near a mine continuously, so some cheese tile is almost always visible within 6 of the harvest mine and resets the dry counter. The mine is "dry" economically (~1 cheese/round for 16 rats) but never "dry" in the sensed sense. The trigger measures the wrong thing: absence of VISIBLE cheese, not the RATE of cheese. Bank while sitting on one mine: 2125@r25 → 1510@r50 → 82@r100. Three rested mines accumulate cheese untouched while the blob harvests the trickle. GST collects ~6.4/round across all mines; we collect ~1/round from one. Small mines (MineDump): [10,19], [13,12], [16,17], [19,10]. Probe reverted bit-for-bit (benchbot W r2000pts reproduced exactly). Replay matches/bossbot2-vs-Version41-on-DefaultSmall-ab-r4probe.bc26.
+- **Screen 27 (tag -b2s27) — 1-9, gate 10/10 PASS, FAILED on the bar — F3 harvest circuit DEAD, REVERTED.** Design: design/f3-harvest-circuit-design.md. One deterministic circuit, both sides compute identically: known mines sorted by (dist² to own start king, x, y); circuit mine = sorted[(roundNum / 25) % mineCount]; baby-side updateHarvestMine + king-side updateRally both follow it (replaces the baby-side dry rule AND the king-side 25-round clock + r100 gate + safe-king gate). GST 123/141 (s14: 122/142, ~0), SPAARK 169/121 (s14: 166/155, −31), sprint 197/209 (s14: 300/267, −161), usquals 180/186 (s14: 181/207, −22); finalsbot Large ab L r329 (s14: L r344, −15); **benchbot Medium ab L r817 — canary win LOST** (s14: W r2000pts). Net Small vs s14 ≈ −214. Autopsy: the mechanism ENGAGED (rally cycled [16,17]@r50 → [13,12]@r75 → [19,10]@r100 → [10,19]@r125; trans@r100 rose 2–3×: GST ab 55 → 180, SPAARK ab 80 → 150) but the gain did not convert: the bank still collapsed (GST ab 1387@r50 → 722@r75 → 167@r100), the blob thinned as it marched (SPAARK ab babies10 11@r50 → 6@r75 → 4@r100 → 3@r125 → 0@r150), and the king marched WITH the circuit into the fight (king at [13,23]@r100 SPAARK ab, enemyD=5; GST ab king [11,23]@r100, enemyD=4). The circuit's costs — transit time strung out between mines, and the king walking a 25-round tour to forward mines ([19,10] is deep in the enemy half) — exceeded the rested-mine gain. The fight-phase army collapse persists independent of trans: more cheese does not save an army that loses the fight at the mine. Revert verified bit-for-bit (benchbot W r2000pts reproduced exactly).
+- **Screen 28 (tag -b2s28) — 1-9, gate 10/10 PASS, FAILED on the bar — F4 SOS-range circuit DEAD, REVERTED.** Design: design/f4-sos-circuit-design.md. King anchors at the first mine (s14 rally, unchanged); the BLOB circuits baby-side only, through known mines within SOS range of the king (dist² ≤ 144 from nearestKingLoc) — on Small [10,19], [16,17], [13,12]; [19,10] excluded (12.7 tiles from the anchor, just outside SOS range, deep in the enemy half). GST 117/195 (s14: 122/142 — ab −5, ba +53, net +48), SPAARK 156/143 (s14: 166/155, net −22), sprint 278/187 (s14: 300/267, net −102), usquals 190/201 (s14: 181/207, net +3); finalsbot Large ab L r317 (s14: L r344, −27); **benchbot Medium ab L r1480 — canary win LOST again** (s14: W r2000pts). Net Small ≈ −73. Autopsy: falsifier trans leg PASSED (GST ab 180@r100, SPAARK ab 155@r100 — same as F3); king-safety leg PASSED (king HP 560–600@r100, anchored at [8,20]–[9,21], never marched forward); but the blob away from the king (babies10=2–3 during r50–75 circuit slices) leaves the king undefended — the enemy reaches the king at r100–125 and the blob walks back too late. GST ab: king HP 560@r100 → dead r117 WITH the blob home (11 within 10) — the fight at the king is lost even with the blob home. SPAARK ab: king HP 582@r100 → 548@r125 → 76@r150 → dead r156. Deeper: trans up 3× but the bank still collapses (82@r100 GST ab) — the trans is consumed by respawn burn (army 16→2 in the siege); GST's trans (523@r100) is 3× ours even with the circuit. **The mine-knowledge → trans → bank direction is exhausted as a rotation problem: F3/F4 proved trans is movable but doesn't convert; the binding constraint is fight deaths (respawn burn), not income.** The rotation ceiling (~2/round) can't match GST's dispersed harvesting (~5/round), because the blob can only be at one mine at a time while GST's rats harvest everywhere simultaneously. Revert verified bit-for-bit (benchbot W r2000pts reproduced exactly).
+- **C39 — THE SENSING GAP (2026-12-05 ~23:00 EST, CORRECTED ~23:30 EST — the original bucket counts were a BROKEN awk: `sub(/^r/,"",r)` left r as the string "r20", which compares numerically as 0, so every line fell into the r0-24 bucket; the "44-55 opening bites" NEVER HAPPENED).** Python recount (count_actions.py, regex-parsed) of the DebugActions dumps: GST Small ab (s14 build): r0-24 ours 0 attacks / GST 4; r25-49 0/5; r50-74 0/7; r75-99 4/6; r100-122 15/40 (13 of ours by the KING). Totals: ours 19 (13 king + 6 baby), GST 62. Grabs (actor!=target): ours 7, GST 41. F4 GST ab: totals ours 17 (13 king + 4 baby), GST 92; grabs ours 5, GST 43. F4 SPAARK ab: ours 39 (king 5), SPAARK 56; grabs ours 29, SPAARK 59. The REAL gap: baby-rat bites 4-6 vs GST ~62 per game (10x); baby-rat grabs 5-7 vs 41-43 (6-8x); the king does 13 of our 19 attacks. There is NO opening bite gap — the mid-game is quiet on both sides, and the gap concentrates in the siege (r100+: ours 13-15, of which the king does 13, vs GST 40-51). The TEMP doAttack probe (one GST Small ab game, s14 build, reproduced L r122 exactly) is still valid evidence: ONE adjacent-sensed enemy in 30 opening rounds for our baby rats (r29, rat at [10,16] facing EAST, enemy SE, canAtk=false, canCarry=false, actReady=true; it placed a trap instead — the fallback, not the cause). The sensing gap is real. Mechanism for F5: BabyRat.run step 7 ALREADY does end-turn facing — but faceFightDirection falls back to the RALLY before the centre, so rats at/near the rally mine face homeward (or keep their march facing) while GST approaches from the centre/enemy half, outside the cone. F5 swaps the fallbacks (centre before rally). Do NOT cite "44-55 opening bites" anywhere.
+
+- **Screen 29 (tag -b2s29) — 1-9, gate 10/10 PASS, FAILED on the bar — F5 face-the-enemy-side DEAD, REVERTED.** Design: design/f5-face-enemy-side-design.md. faceFightDirection fallbacks swapped (map centre before rally). GST 137/172 (s14: 122/142 — ab +15, ba +30, net +45), SPAARK 119/126 (s14: 166/155, net −76), sprint 163/227 (s14: 300/267, net −177), usquals 171/199 (s14: 181/207, net −18); finalsbot Large ab L r328 (s14: L r344, −16); **benchbot Medium ab L r1849 — canary win LOST** (s14: W r2000pts). Net Small ≈ −226. Autopsy (python-counted, king separated): GST ab baby bites 6 → 2, grabs 7 → 4; the king did 16 of our 18 attacks. TEMP probe (F5+TEMP, one GST Small ab game, L r137 reproduced exactly): opportunities in r<30 rose 1 → 2 (bar ≥10) — the centre default did NOT create sensing. The centre covers only the approach direction; in the siege GST surrounds the king from ALL sides, so a centre-facing rat senses only the ~1/4 of adjacent enemies in its 90° cone. Revert verified bit-for-bit.
+- **Screen 30 (tag -b2s30) — 1-9, gate 10/10 PASS, FAILED on the bar — F6 facing sweep DEAD, REVERTED.** Design: design/f6-facing-sweep-design.md. No-information facing rotates 45°/turn (per-rat phase via turnCount+myID) instead of a fixed default. GST 150/166 (s14: 122/142 — net +52), SPAARK 152/62 (s14: 166/155, net −107), sprint 180/237 (s14: 300/267, net −150), usquals 191/203 (s14: 181/207, net +6); finalsbot Large ab L r100 (s14: L r344, −244); **benchbot Medium ab W r1080 by king destruction — canary win HELD in a better shape** (kill instead of points; kingsSeen=[3,4,10938] — a 2nd king FORMED in that game). Net Small ≈ −199. Two catastrophic early losses: SPAARK ba L r62 (babies10=6@r25 — thin blob, march scatter) and finalsbot Large ab L r100 (king 18 HP despite 12 babies within 10 and bank 1522@r100 — pure combat loss, fast). RatKing.java does NOT call faceFightDirection, so the king's facing is untouched — the collapses are not the king sweeping. Siege probe (F6+TEMP, one GST Small ab game, L r150 reproduced exactly): opportunities rose 7 → 14 (bar ≥20 — not met, but doubled); of the 14: 2 could bite (they acted), 3 did nothing (NONE, facing mismatch), **6 had the action already spent before doAttack (actReady=false — the dominant bite-blocker in THAT build's game)**. Baby bites in GST ab: 6 → 2; grabs 7 → 4. Revert verified bit-for-bit.
+- **Screen 31 (tag -b2s31) — 1-9, gate 10/10 PASS, FAILED on the bar — F7 fight-before-collect DEAD (no-op), REVERTED.** Design: design/f7-fight-before-collect-design.md. Gated runMarch/runReturn tryPickUp + step-5 M95 transfer on no-adjacent-enemy; MARCH/RETURN rats micro when an enemy is adjacent. **ALL 10 GAMES BIT-FOR-BIT IDENTICAL TO s14** (GST 122/142, SPAARK 166/155, sprint 300/267, usquals 181/207, finalsbot L r344, benchbot W r2000pts — every round EXACT, except usquals ba +35, the same C38-noise game). Net Small +35 (noise). F7's gates addressed spenders (transfer / ungated pickups) that don't fire in s14's game, and MARCH/RETURN rats are never adjacent to a sensed enemy at step-6 time. The F6 probe's 6 actReady=false cases were F6-build-specific and do not transfer to s14 (C38). Revert verified bit-for-bit.
+- **C39 s14-siege probe (2026-12-05 ~23:50 EST).** TEMP ATK-PROBE on the clean s14 build, GST Small ab, window r≥100 (L r122 reproduced exactly): **7 opportunities in 22 siege rounds**, all raw=0, state=2. Of the 7: 2 could bite (both did — including a diagonal exact-facing canAtk=true, confirming diagonal-ness is NOT the rule); 1 had a spent action (raw=0 — NOT the transfer or a pickup, so a cooldown carryover, likely a trap/throw the previous turn — a minor 1/7 effect); **2 did nothing (NONE) with the action ready — the rat faced 90°/180° away from an adjacent enemy it sensed** (r112: dir SOUTH, enemy EAST; r114: dir SOUTHWEST, enemy NORTH). The rats move (retreating) between probe lines — the cascade's retreat re-faces them away from the enemy they sensed.
+- **Screen 32 (tag -b2s32) — 1-9, gate 10/10 PASS, FAILED on the bar — F8 stand-and-bite DEAD (no-op), REVERTED.** Design: design/f8-stand-and-bite-design.md. In doMicroInner, when an adjacent enemy baby is sensed AND the cascade would retreat (inRetreat) AND no cat within 9 AND not carrying AND not on a rat-trap tile — skip the cascade movement, turn to face the enemy, bite. **ALL 10 GAMES BIT-FOR-BIT IDENTICAL TO s14** (GST 122/142, SPAARK 166/155, sprint 300/267, usquals 181/207, finalsbot L r344, benchbot W r2000pts — every round EXACT). Net Small 0. The override never fired (or fired with zero effect): rats in contact are not in retreat-in-contact (they have parity → bold, or never reach doMicroInner on a path where the override applies). **OPS INCIDENT during this revert:** the revert deleted src/bossbot2 and the /tmp s14 backup was gone (a VM replacement wiped /tmp — /tmp is ephemeral; never keep the only backup there). Recovered all 9 s14 files from GitHub @4457768 via get_file_contents (0 F3–F8 markers; P1/R1 present), compiled clean, benchbot W r2000pts reproduced exactly. A PERSISTENT backup now lives at ~/workspace/battlecode26-scaffold-backups/bossbot2-s14/ — use that path for all future reverts, never /tmp. Also during this screen a VM replacement wiped /usr/lib/jvm again (javac not found at the F8 compile); restored from ~/workspace/tools/jdk-21 (Temurin 21.0.13.1), wakatime watcher restarted (new pid 2197).
+- **Screen 33 (tag -b2s33) — 0-10, gate 10/10 PASS, FAILED on the bar — F9 king facing DEAD, REVERTED.** Design: design/f9-king-facing-design.md. In RatKing.run before the bite check: turn toward the nearest sensed enemy, else sweep 45°/turn. GST 165/206 (s14: 122/142 — net +107), SPAARK 152/125 (s14: 166/155, net −44), sprint 250/217 (s14: 300/267, net −100), usquals 213/200 (s14: 181/207, net +25); finalsbot Large ab L r265 (s14: L r344, −79); **benchbot Medium ab L r825 — canary win LOST** (s14: W r2000pts). Net Small ≈ −12. Falsifier FAILED: king bites in GST ab FELL 13 → 10 (bar ≥20); baby bites 6 → 1. FORT2 isolates the poison: the SWEEP branch fired every opening turn and spent the turning cooldown, BLOCKING moveKing's march turns (movement needs a turn first — the Micro code's explicit turn-before-move pattern exists for this reason) — the king drifted to the corner ([12,28]@r150) instead of anchoring at [10,19], sensed NO enemy until r125, and bit less. The turn-before-bite branch never had a clean test. Revert verified bit-for-bit (from the persistent backup).
+- **Screen 34 (tag -b2s34) — 0-10, gate 10/10 PASS, FAILED on the bar — F9b turn-before-bite only DEAD, REVERTED.** Design: design/f9b-turn-before-bite-design.md. F9 minus the sweep: turn toward the nearest sensed enemy before the bite check, nothing when nothing is sensed. GST 122/161 (s14: 122/142 — ab EXACT, ba +19, net +19), SPAARK 127/123 (s14: 166/155, net −71), sprint 224/237 (s14: 300/267, net −106), usquals 158/200 (s14: 181/207, net −30); finalsbot Large ab L r318 (s14: L r344, −26); **benchbot Medium ab L r1649 — canary win LOST** (s14: W r2000pts). Net Small ≈ −188. Falsifier: march-intact leg PASSED (king [8,21]@r75, [8,22]@r100 — anchored, no F9 drift), but king bites in GST ab rose only 13 → 15 (bar ≥20 — NOT met) and baby bites FELL 6 → 3. GST ab reproduced EXACTLY (L r122) despite +2 king bites — 20 extra damage spread across GST's 100-HP rats changes nothing. The king's bite rate is NOT the binding constraint. The benchbot loss says the trade (bites instead of traps/spawns on bite-able turns) is net-negative in long games. Revert verified bit-for-bit (benchbot W r2000pts reproduced exactly).
+- **ROUND 4 CLOSED (2026-12-06 ~00:15 EST) — QUEUE EXHAUSTED.** Eight screens, all dead, all reverted bit-for-bit (each revert verified by benchbot Medium ab W r2000pts reproduction). No screen passed the bar → no Small validation set, no set #8. bossbot2 best stays set #6, 24/100; all-time 42/200 = 21.0%. src/bossbot2 = pure screen-14 build (persistent backup at ~/workspace/battlecode26-scaffold-backups/bossbot2-s14/); src/bossbot/ + results-boss.csv untouched (382/1670 = 22.9%); results-boss2.csv still 200 rows. What the round proved, with data: (1) trans is movable 3× by rotation (F3/F4) but does not convert — the binding constraint is fight deaths / respawn burn, not income; rotation ceiling (~2/round) cannot match GST's dispersed harvesting (~5/round) while the blob stays coherent. (2) Sensing is structural: 7 bite opportunities per siege (90° cone + movement re-facing + retreat facing); centre-facing (F5) and the sweep (F6) cannot fix it durably — F6 doubled opportunities (7→14) but broke other games (SPAARK ba r62, finalsbot r100). (3) Bite-ordering tweaks are no-ops on the s14 baseline (F7/F8: all 20 games bit-identical) — the rats that don't bite aren't reachable by them. (4) The king is our best fighter (13–16 bites/game) but its bite rate is not the binding constraint (13→15 changes nothing; F9's sweep poisoned the march by spending the turning cooldown). Held, not built: king-spearhead (king advances to mid-map with the blob — contradicts the P1 anchor, and M66 measured their king screened by 16–24 rats, not a lone king — weak prior, large build); siege-only sweep (F6 variant); the canAtk gate mystery (2 probe cases with exact facing + canAtk=false, diagonal-ness ruled out by a counter-case — target state / tile / obstruction, unknown). Next step needs Sripad's call.
+
+## Rewrite builder round 5 (2026-12-06 ~12:19 EST) — Sripad: "Keep going" (ANOTHER DIRECTION)
+- **G5 canAtk probe — SOLVED, then G6 built on it.** Design: design/g5-canatk-probe-design.md. Engine first (javap on 1.2.6): `assertCanAttackRat` gates canAttack on action-ready, vision-cone sense (`InternalRobot.canSenseLocation` = 90° cone, r²20), dist² ≤ 2 (8 for a king), `GameWorld.isPassable` (no wall/dirt/**no flying cat on the tile**), a robot actually at the tile (`getRobot` grid lookup), enemy team. TEMP probe (clean s14, GST Small ab+ba, reproduced L r123/r142): 33 adjacent-enemy doAttack cases, **18 canAtk=false / 15 true. Perfect discriminator: `senseRobotAtLocation(e.location)==null` ⟺ canAtk=false (18/18, 0/15).** NOT facing (no facing check in the engine), NOT dirt (tile=1 in all 18), NOT cats, NOT king-center (all 18 BABY_RAT). 7/18 also out-of-cone (canSense=false). `RobotInfo.carryingRobot` explains 6/18 (carried); the other 12 are mid-throw (carrier released, off-grid). Engine confirms: `getGrabbed` removes the rat from the grid (`removeRobot`, `setInternalLocationOnly(grabber loc)`, carried 10 rounds) and `throwRobot` flies it off-grid (`thrownDir`, `remainingThrowDuration`) — yet `sense()` still returns them at stale/trajectory locations.
+- **C40 — PHANTOM ENEMIES.** ~55% of adjacent sensed enemies (18/33) are phantoms: carried/thrown rats, off-grid, unattackable AND harmless that turn (they cannot act while carried/thrown). GST's taxi + throws manufacture them constantly. UnitType constants measured firsthand: BABY_RAT vision r²20/90°, RAT_KING r²25/360°, CAT r²17/180°. Rat cost: `10 + 10*(numBabyRats/4)` (integer division). King spawn tiles: cone does NOT gate the king (360° vision).
+- **Screen 35 (tag -b2s35) — 0-10, gate 10/10 PASS, FAILED on the bar — G6 phantom filter DEAD (REGRESSION), REVERTED.** Design: design/g6-phantom-filter-design.md. One mechanism, five application points: `G.isRealRobot` (carryingRobot!=null → phantom; else grid check via senseRobotAtLocation; unverifiable → trust sense), computed once per turn in `G.sense()`; nearestEnemy/nearestEnemyKing real-only; updateTeamCounts real-only; buildTile e2/e8/vision/ratnap real-only; Presence squeak uses nearestEnemy (real); updateMineThreat real-only. doAttack untouched (can* checks already filter). GST 44/194 (s14: 122/142 — ab −78, ba +52, net −26), SPAARK 70/108 (s14: 166/155, net −143), sprint 64/259 (s14: 300/267, net −244), usquals 200/206 (s14: 181/207, net +18); finalsbot Large ab L r342 (s14: L r344, −2); **benchbot Medium ab L r613 — canary win LOST** (s14: W r2000pts). Net Small vs s14 ≈ **−395**. Autopsy (CurveDump GST ab L r44): babiesA=5 at r25 (s14: 13), 0 by r44; bank 2392@r25 (s14: ~2137 — LESS spent, i.e. fewer spawns). TEMP spawn probe (reproduced r44 exactly): trySpawn called with gate open (cost 20 ≤ 36, cheese ~2400, acted=false, actReady=true) yet ZERO spawns r10–r26 — the spawn ring was blocked (in-cone tiles occupied by our own clustering rats / walls) while the king marched NE to [7,21]. No BYTECODE_EXCEEDED on our side (the 4 instances in the screen were finalsbot's rats, team B). The build is also chaotically sensitive: a second probe build (same G6 + extra prints) played the same matchup to r154 with the king wandering south — C38 noise up to a full trajectory flip, so single-game autopsy is unreliable; the aggregate screen (10 games, −395) is the verdict. Lesson: the phantom finding (C40) stands as engine truth, but filtering counts is net-negative — the "phantoms" include GST taxi fares whose CARRIERS are real threats at the same tile, and removing them from nearestEnemy/teamDiff breaks the opening (SOS/defense/spawn rhythm) faster than it fixes the siege. Do NOT re-run count-filtering variants. Revert verified bit-for-bit (benchbot Medium ab W r2000pts reproduced exactly, gate PASS babies@r25=20 cheese@r200=260); src/bossbot2 back to screen-14 build.
+- **Screen 36 (tag -b2s36) — 1-9, gate 10/10 PASS, MARGINAL PASS on the bar's letter but the mechanism falsifier FAILED — G7 king-spearhead DEAD, REVERTED.** Design: design/g7-king-spearhead-design.md. From r25 the rally is the map centre until the king arrives (within 3 tiles); the P1-adopt is held off during the march; once arrived, the rally adopts the DEEPEST known mine (farthest from our start king = enemy half). GST 135/188 (s14: 122/142 — net +59), SPAARK 128/281 (s14: 166/155 — net +88), sprint 230/218 (s14: 300/267 — net −119), usquals 187/206 (s14: 181/207 — net +5); finalsbot Large ab L r195 (s14: L r344, −149); **benchbot Medium ab W r812 by king destruction** (s14: W r2000pts — win HELD in a better shape). Net Small vs s14 +33 — noise-level (driven by one +126 game; C38). Engagement autopsy (KingProbe + FORT2): rally=[15,15] CONFIRMED — the spearhead DID set the rally to the centre. But the king NEVER arrived: GST ab (7,21)@r25 → (8,21)@r50 → (12,25)@r75 → (14,25)@r100 → (15,24)@r125 — 10 tiles from the centre at r100, drifting EAST along the south edge, not toward it; SPAARK ab (13,28)@r100, 13 tiles away. Bank collapsed (137@r100 GST ab); king died r135/r128 alone (allies25=0 at death). Benchbot Medium is the counter-case: the king DID reach the centre region ((22,19)@r600, centre (22,22)) and the game converted to a kill at r812 with a 2nd king formed (id 11019) — the mechanism works where there is ROOM; on Small the king dies before arriving.
+- **C41 — THE KING IS BOXED IN BY ITS OWN BLOB.** The king moves ~1 tile per 8–10 rounds on Small: its adjacent tiles are occupied by its own M48 guard ring + blob stations, so goTo's move fails most turns and the king drifts toward whichever tile happens to be free (east/south along the edge). The P1 march to the near mine worked only because it was short (~8 tiles) with the blob ahead of the king; the spearhead march (15 tiles, through/around the blob) never completes on Small. **Any future king-movement idea must first solve the boxing-in (clear a path / move the guards aside) — do not build another king-march without it.**
+- **Small validation set (tag -b2s36val, 18 games, Small vs all 9 opponents both sides) — 2/18, FLAT, no full set.** Wins: lecture ab W r455, example ba W r824. Losses: SPAARK 128/281, GST 135/188, sprint 230/218, usquals 187/206 (all EXACT repeats of the screen — determinism confirmed), benchbot 207/85, finalsbot 191/179, lecture ba L r740, example ab L r337 (!! — flipped from W r1283 on s14: a starvation loss to the Hello-World bot), v_1_18 253/230. Gate 16/16 PASS + 2 example FAIL-by-design (real games; both kings present). s14's set-#7 Small split was also 2/18 (lecture ab + example ab) — the spearhead is flat on Small with the example games flipping sides. The screen's pass-bar letter (benchbot holds + net +33 + no s14 win lost) is met, but the mechanism falsifier failed on Small and the only gain is one faster Medium win vs a weak bot — a full set would burn ~35 min on a build that is, on the target metric, identical to s14, with a finalsbot Large regression. **Screen 36 DEAD.** Revert verified bit-for-bit: all 9 src files md5-identical to the persistent backup (the 9 grep hits for "startKingLoc" are pre-existing s14 G.startKingLoc refs, not G7 code; zero "spearhead" / "deepestKnownMine" matches); benchbot Medium ab W r2000pts reproduced exactly.
+- **Screen 37 (tag -b2s37) — 1-9, gate 10/10 PASS, DEAD (NO-OP), REVERTED.** Design: design/g8-siege-only-sweep-design.md. F6's facing sweep (rotate the no-information facing 45°/turn) gated to the siege only (SOS active + rat within 12 tiles of the distressed king); everywhere else the s14 default (rally/centre). **ALL 10 games BIT-FOR-BIT IDENTICAL to s14** (GST 122/142, SPAARK 166/155, sprint 300/267, usquals 181/207, finalsbot L r344, benchbot W r2000pts — every round EXACT). Net Small 0. The sweep never fired (or fired with zero effect). Most likely mechanism (inferred, not TEMP-probed): the sweep leg and the siege gate are mutually exclusive — rats near the distressed king always carry heard/avg/sensed enemy info (legs 1–3 take priority), so the no-information branch where the sweep lives never executes for them; F6's opportunities came from no-information rats AWAY from the king (transit/shuttle), which the siege gate excludes. **The facing-sweep family is CLOSED** (F5, F6, G8 — all dead). Do NOT re-run sweep variants. Revert verified bit-for-bit (benchbot W r2000pts reproduced exactly). OPS: service restart during the first attempt wiped /usr/lib/jvm (restored from ~/workspace/tools/jdk-21) and killed wave 1 mid-run (4 empty logs, no replays); wakatime watcher pid 9300 dead, restarted (pid 1922). Clean re-run completed.
+- **Screen 38 (tag -b2s38) — 1-9, gate 10/10 PASS, FAILED on the bar — G9 post-move attack DEAD, REVERTED.** Design: design/g9-post-move-attack-design.md. After the step-6 behaviour movement, sense adjacent enemies FRESH (radius² 2) and run doAttack's selection over them (doAttack refactored to take an enemy list; doMicroInner passes G.sensedEnemies, unchanged). GST 128/151 (s14: 122/142, net +15), SPAARK 159/171 (s14: 166/155, net +9), sprint 274/237 (s14: 300/267, net −56), usquals 181/206 (s14: 181/207, net −1); finalsbot Large ab L r344 EXACT; benchbot Medium ab W r1620 by king destruction (s14: W r2000pts — held, better). Net Small −33 (noise-level, sprint-driven). Falsifier FAILED: baby bites in GST ab 5 (s14: 6; bar ≥12) — the post-move attack did NOT add bites. It DID fire on the ratnap leg: true grabs 11 (s14: 5–7); ThrowDump throwsA=4 vs throwsB=36 (the rewrite DOES throw — M104's 0/81 was the OLD base; GST throws 36/41 ≈ 88% of grabs, we throw 4/11 ≈ 36%). Trans guard PASSED (transA@r100 = 55, s14's level — no pickup displacement). The bite gap is explained in part by phantoms (C40: ~55% of adjacent sensed enemies are off-grid, so doAttack finds no valid target) and in part by ratnap-first ordering (walked-into taxi rats are carriable, so they get grabbed, not bitten). Net −33 fails the bar's "net Small improves" leg → no validation set. Revert verified bit-for-bit (0 doAttackFresh/post-move matches; benchbot W r2000pts reproduced exactly).
+- **Ruled out without building (read the code / reasoned from data):** (a) **"Last stand" (no retreat near the king) is ALREADY in the code** — doMicroInner has `if (G.distressedKingNear()) { bold = true; inRetreat = false; }` (GST's own rule, ported). The retreat problem (C37 refined) is rats sensing the mass while DISPERSED, away from the king — not the siege rats. Do NOT build it. (b) **Throw-early (lower tryThrow's score ≥ 15 gate) is reasoning-dead:** the gate is load-bearing — landing damage requires hitting something, and our carriers sit at the EDGE of the mass, so their throws score < 15 because they would land on EMPTY tiles for ~0 damage and free the victim early (hold = victim out ~10 rounds, carrier out ~10; throw-onto-empty = victim out ~3 rounds + ~0 damage, carrier free). The throw-rate gap (4/11 vs 36/41) is a POSITION gap, not a gate gap. Do NOT build it. (c) **Bite-before-ratnap order flip is reasoning-dead:** a grab (removal ~10 rounds + throw damage) is worth more than a bite (10 damage), and the bite gap is explained by phantoms absorbing opportunities — flipping the order would convert grabs (11) into bites (~11), a wash on total actions at best, and worse if the grab's removal is worth more. Do NOT build it.
+- **ROUND 5 CLOSED (2026-12-06 ~13:15 EST) — QUEUE EXHAUSTED.** G5 canAtk probe SOLVED (C40 phantoms); screens 35–38 all dead, all reverted bit-for-bit (each revert verified by benchbot Medium ab W r2000pts reproduction). G6 phantom filter −395 (regression); G7 king-spearhead flat (Small validation 2/18 = s14's 2/18; C41 king boxed in by its own blob); G8 siege-only sweep no-op (all 10 games bit-identical); G9 post-move attack −33 wash (fired on grabs 11 vs 5–7, throws 4, bites flat 5 vs 6). No screen passed the bar → no set #8. bossbot2 best stays set #6, 24/100; all-time 42/200 = 21.0%. src/bossbot2 = pure screen-14 build (persistent backup at ~/workspace/battlecode26-scaffold-backups/bossbot2-s14/); src/bossbot/ + results-boss.csv untouched (382/1670 = 22.9%); results-boss2.csv still 200 rows. The held pool (spearhead, siege sweep, canAtk) is done; the §9/§11 queue was already exhausted (S1–S4 dead, Sustain/2nd-king/cat/trap closed without rebuild); the remaining candidates (throw-early, bite/grab flip, last-stand) are ruled out above on code reading / reasoning. What round 5 proved, with data: (1) phantoms are real (C40) but filtering them from counts is a −395 regression; (2) the king cannot march on Small (C41 — boxed in by its own blob, ~1 move per 8–10 rounds); the spearhead works on Medium (king reached the centre by r600, kill at r812) but not on Small; (3) the facing-sweep family is closed (F5/F6/G8); (4) the post-move attack fires on grabs, not bites — the bite gap (5 vs GST 69) is a sensing + phantom problem, not a timing problem. Next step needs Sripad's call.
+
+## Rewrite builder round 6 (2026-12-06 ~16:19 EST) — mining-first: GST spawn load-balancing, king mobility, C41 geometry, flee-spawn
+
+Mining pass: design/r6-mining.md. GST Version41 read firsthand
+(opponents/gst/src/Version41/); SPAARK Sustain + role switching and
+food tiers re-checked — no new leads there (Sustain closed M18/M41;
+role switching is already our decide() shape; food bot source is not
+in the clone on disk). Never-ported GST leads queued: H-A spawn
+load-balancing, H-B king mobility (march unless in distress), H-C
+king-behind-blob geometry, H-D gated flee-spawn. Cat play (BRCatMicro,
+r1700+) deferred — Small-irrelevant. Explore-away dispersion NOT
+queued — S23/S4 falsified adjacent shapes.
+
+- **Screen 39 (tag -b2s39) — 1-9, gate 10/10 PASS, FAILED on the bar —
+  H-A GST spawn load-balancing DEAD (regression), REVERTED.** Design:
+  design/h-a-spawn-spread-design.md. RatKing.trySpawn direction =
+  GST RKHeadquarter.getBestDir (ray length to edge + centre bias) /
+  (spawnCount[dir]+1), mine bias +10/+5 after r150; directions tried
+  in score order so the spawn RATE is unchanged. GST 53/191 (s14:
+  122/142), SPAARK 73/194 (s14: 166/155), sprint 224/224 (s14:
+  300/267), usquals 82/205 (s14: 181/207); finalsbot Large ab L r259
+  (s14: L r344); benchbot Medium ab W r1789 by king destruction (s14:
+  W r2000pts — win HELD, better shape). Net Small vs s14 -294.
+  Falsifier leg 1 PASSED — the spread ENGAGED (baseline probe, clean
+  s14 build, GST ab: SE 18/38 = 47%, SE+E 76%; H-A: GST ab max share
+  4/11 = 36%, GST ba 9/37 = 24%, SPAARK ba 13/43 = 30%, sprint ab
+  15/51 = 29% — all < 40%). But the screen regressed anyway.
+  Autopsy (CurveDump GST ab): babiesA 11@r25 (GST 16), transA=0 the
+  whole game; babiesA 0@r50 — the army was wiped r25-50 and the king
+  died r53, the fastest king death in the rewrite line. No spawns
+  after r24: with GST's rats adjacent to the king from ~r25, the king
+  spent its action attacking/trapping every turn (trySpawn runs only
+  when !acted), so spawning stopped at 11 rats. Spread newborns
+  cohere slower — the far-side ones take longer to reach the blob —
+  and the king is left alone early. Lesson: GST's spawn spread works
+  for GST because its rats disperse by design and its king flees;
+  in the blob architecture the spawn cone (rally-first) is
+  load-bearing — newborns must arrive TOGETHER at the mine. Do NOT
+  re-run spawn-direction variants. Revert verified bit-for-bit
+  (benchbot Medium ab W r2000pts reproduced exactly).
+
+- **Screen 40 (tag -b2s40) — 1-9, gate 10/10 PASS, FAILED on the bar —
+  H-B GST king mobility DEAD (no-op), REVERTED.** Design:
+  design/h-b-king-mobility-design.md. RatKing.moveKing P1 advance
+  gate changed from "safe" (no enemy/cat within 16 tiles) to
+  distress-only (enemy/cat within the king's own vision, dist²<=25).
+  GST 122/182 (s14: 122/142 — ab EXACT, ba +40), SPAARK 166/154
+  (s14: 166/155 — ab EXACT, ba -1), sprint 300/264 (s14: 300/267 —
+  ab EXACT, ba -3), usquals 181/207 (s14: 181/207 — both EXACT);
+  finalsbot Large ab L r224 (s14: L r344, -120); benchbot Medium ab W
+  r2000pts HELD EXACTLY. Net Small vs s14 +36; no win, no +100 (best
+  +40 GST ba). 4 of 8 Small games bit-for-bit identical to s14 — the
+  5-16 tile band almost never occurs: the king's state is bimodal
+  (safe -> already marching; adjacent -> kiting). FORT2 GST ba shows
+  the march DID engage (king [24,2]@r50 -> [18,3]@r100 -> [12,5]@r175)
+  but it marched ALONE along the edge (babies10=4-6) and died r182
+  anyway — the +40 is a king walking farther before dying alone, not
+  a mechanism. GST's king mobility works for GST because its army is
+  dispersed and converges on distress; ours is a blob that sits on
+  the mine while the king walks. The gate was not the constraint.
+  Revert verified bit-for-bit (benchbot Medium ab W r2000pts
+  reproduced exactly).
+
+- **Screen 41 (tag -b2s41) — 1-9, gate 10/10 PASS, FAILED on the bar —
+  H-C king-behind-blob DEAD (wash), REVERTED.** Design:
+  design/h-c-king-behind-blob-design.md. RatKing.kingAnchorTarget():
+  the king anchors 3 tiles BEHIND the rally mine toward its start
+  corner (L1 flee + P1 advance both retargeted). GST 180/179 (s14:
+  122/142, +95), SPAARK 139/126 (s14: 166/155, -56), sprint 217/215
+  (s14: 300/267, -135), usquals 201/204 (s14: 181/207, +24);
+  finalsbot Large ab L r272 (s14: L r344, -72); benchbot Medium ab W
+  r1530 by king destruction (s14: W r2000pts — win HELD, better
+  shape). Net Small vs s14 -79; no win, no +100 (best +58 GST ab).
+  Falsifier leg 1 FAILED — the king did NOT move more. FORT2 GST ab:
+  king [6,22]@r50, [6,22]@r75 (same tile), [4,23]@r100 — it marched
+  to the new anchor and PARKED there, exactly like P1's anchor, just
+  3 tiles back. C41 was never about the anchor LOCATION; it is the
+  anchor BEHAVIOUR (the king stops once it arrives, and the kite
+  branch finds no free tile). Moving the parking spot changed
+  nothing about mobility, and the separation cost us: the king sits
+  3 tiles farther from the mine (transfer fires less), newborns spawn
+  at the king and walk farther to the blob, and the blob fights
+  without the king's bites (sprint -135, SPAARK -56). GST improved
+  (+95) only because the king is harder to reach back there — it
+  still died alone (babies25=0@r150). The geometry fix that would
+  matter is a king that NEVER anchors (perpetual motion), not a
+  different anchor — and H-B already showed the movement gate is not
+  the constraint. Do NOT re-run anchor-relocation variants. Revert
+  verified bit-for-bit (benchbot Medium ab W r2000pts reproduced
+  exactly).
+
+- **Screen 42 (tag -b2s42) — 1-9, gate 10/10 PASS, FAILED on the bar —
+  H-D gated flee-spawn DEAD (no-op), REVERTED.** Design:
+  design/h-d-flee-spawn-design.md. RatKing.moveKing enemy branch:
+  build toward the distress direction when locally outnumbered
+  (sensed baby allies - enemies < 4, GST's RKFlee condition) AND
+  cheese - cost >= 600 (deep bank). GST 122/142 EXACT, SPAARK 166/155
+  EXACT, sprint 300/267 EXACT, usquals 181/207 EXACT — all 8 Small
+  games bit-for-bit identical to s14; finalsbot Large ab L r351 (s14:
+  L r344, +7 noise); benchbot Medium ab W r2000pts HELD EXACTLY. Net
+  Small 0. TEMP probe: ZERO [FSPAWN] lines in all 10 simlogs — the
+  gate NEVER opened in 10 games. Either the bank is never deep while
+  the king is outnumbered (the siege drains it via distress spawning
+  first), or the king's action is always spent (attack/trap) on
+  exactly the turns it is outnumbered. The mechanism cannot fire in
+  the state it was designed for. Do NOT re-run flee-spawn variants.
+  Revert verified bit-for-bit (benchbot Medium ab W r2000pts
+  reproduced exactly).
+- **ROUND 6 CLOSED (2026-12-06 ~17:10 EST) — QUEUE EXHAUSTED.** Mining
+  pass (design/r6-mining.md) read GST Version41 firsthand; SPAARK and
+  food re-checked with no new leads. Four screens, all dead, all
+  reverted bit-for-bit (each revert verified by benchbot Medium ab W
+  r2000pts reproduction): H-A spawn load-balancing -294 (regression —
+  spread newborns cohere slower, GST ab king dead r53, fastest in the
+  rewrite line; the spawn cone is load-bearing in the blob
+  architecture); H-B king mobility +36 (no-op — the 5-16 tile band
+  almost never occurs); H-C king-behind-blob -79 (wash — the king
+  parked at the new anchor; C41 is the anchor BEHAVIOUR, not its
+  location); H-D gated flee-spawn 0 (no-op — the gate never opened in
+  10 games). No screen passed the bar → no Small validation set, no
+  set #8. bossbot2 best stays set #6, 24/100; all-time 42/200 =
+  21.0%. src/bossbot2 = pure screen-14 build; src/bossbot/ +
+  results-boss.csv untouched (382/1670 = 22.9%); results-boss2.csv
+  still 200 rows. NOT BUILT, ruled out with reasoning: points-max
+  endgame (cat leg r1700+; Small games end by king death at r122-300,
+  so it cannot improve the Small screen the pass bar requires — it
+  would need Sripad's call to change the bar to a Medium/Large-only
+  points variant); unsafeMines (GST's flee-the-mine-when-distressed
+  memory — the H-C separation shape, which just died -79 with the
+  king surviving longer alone but the blob losing the trade); BRCatMicro
+  as a combat lever (miner round 17: cats dead, 0 pounces in 1,313
+  rounds); explore-away dispersion (S23/S4 falsified adjacent shapes).
+  What round 6 proved, with data: (1) GST's mechanisms work for GST
+  because its army DISPERSES and its king FLEES — ported into the
+  blob architecture they are neutral or negative (spawn spread -294,
+  king mobility no-op, flee-spawn never fires); the blob's coherence
+  constraints (spawn cone, anchor, single mine) are load-bearing and
+  every GST-shaped change that touches them loses; (2) C41 refined:
+  the king's immobility is the anchor behaviour itself, not the
+  anchor's location or the movement gate — a king that never anchors
+  is the only untested geometry, and H-B showed movement alone does
+  not convert; (3) the king's action economy during a siege is the
+  hidden constraint — it attacks/traps every turn, so no
+  spawn-during-siege mechanism can fire (H-D: 0 firings in 10 games).
+  Next step needs Sripad's call.
+
+## ROUND 7 (2026-12-06 ~16:41 EST, Sripad tapped "Keep going, another direction")
+Brief: last untested directions on the blob — (1) never-anchoring king,
+(2) points-max endgame Medium/Large-only variant, (3) fresh food source
+mining; if all die, write design/bossbot3-dispersed-design.md ONLY (no
+code — second rewrite needs his tap). src/bossbot2 = pure screen-14
+build; best set #6 24/100; bossbot2 42/200 = 21.0%.
+
+- **J1 probe (design/j1-never-anchor-king-design.md).** TEMP print in
+  [FORT2] (moves25 from G.diagMoved) is UNRELIABLE — r75 showed
+  moves25=14 while KingProbe step-1 on the same replay shows 3 king
+  moves in r51-75 (diagMoved counts goTo/executeMove calls team-wide,
+  not the king's moves). Probe instrument is KingProbe --step 1 (exact
+  king trajectory) + CurveDump --step 25 (trans/babies). Baseline s14 +
+  TEMP print, 3 games, all reproduced exactly (GST ab L r122, ba L r142,
+  SPAARK ab L r166). King moves per 25-round window r1-100: GST ab
+  6/5/3/1 (r26-100 = 9, net 1 tile), GST ba 6/5/4/6 (15, net 5),
+  SPAARK ab 6/5/5/5 (15, net ~6). trans@r100: GST ab 55, ba 100, SPAARK
+  ab 40. Ops: a VM replacement wiped /usr/lib/jvm mid-round (restored
+  from ~/workspace/tools/jdk-21, watcher restarted pid 2043); the
+  backgrounded 3-game probe launch died with its exec session — run
+  probe games SEQUENTIALLY in one foreground exec call from now on.
+- **C42 — rat kings move at most once per 4 rounds (engine movement
+  cooldown).** Min gap between king moves is EXACTLY 4 rounds for BOTH
+  kings, in both builds, in all probe replays (75 king moves, gaps
+  4,5,6,7,8,9,17,18 — never less than 4). Max ~19 moves per 75 rounds.
+  The J1 design doc's original leg-1 bar (>= 25 moves in r26-100) was
+  PHYSICALLY IMPOSSIBLE and was corrected to >= 12 moves + >= 5 tiles
+  net displacement. C41 REFINED: adj2 = 0 in EVERY [FORT2] print (both
+  builds, all games) — the king's adjacent tiles are EMPTY; it was never
+  boxed in by its own blob. It did not move because the anchor logic
+  never asked it to (plus the 4-round cooldown). The "boxed in"
+  mechanism from G7 is WRONG; the observed immobility was real, the
+  cause was not.
+- **J1 probe result (corrected bar: PASSED).** Same 3 games, J1 build:
+  GST ab L r140 (+18) — king 13 moves r26-100, net 5.0 tiles,
+  allies25@r100 = 13, transA@r100 = 35 (s14: 55), babiesA@r100 = 8;
+  GST ba L r205 (+63) — king 17 moves, net 10.2 tiles, allies25@r100
+  = 9, transB@r100 = 100 (held, but FROZEN after r100 — 100 flat to
+  r205, the marching king left the harvest behind and deliveries
+  stopped); SPAARK ab L r149 (-17) — king 18 moves, net 12.5 tiles,
+  allies25@r100 = 17, transA@r100 = 20 (s14: 40), babiesA@r100 = 15.
+  The king moves at 70-95% of the engine maximum and actually travels.
+  The trajectory shows the mechanism: the king jitters around (7,21-22)
+  until ~r55, then tours east along the bottom edge to (13,24) by r125
+  — the march target is the nearest mine ahead, and BugNav routes it
+  around the blob. Screen justified on the +18/+63/-17 survival signal.
+- **Screen 43 (tag -b2s43) — 1-9, gate 10/10 PASS, FAILED on the bar —
+  J1 never-anchoring king DEAD, REVERTED.** Design:
+  design/j1-never-anchor-king-design.md. RatKing: perpetual mine tour
+  (marchTarget = nearest known mine excluding mines within 2 tiles and
+  the last two toured, else map centre) + rally re-picked every round
+  to track the king + L1 kite target = army centroid (the old "flee
+  toward the rally" is a no-op once the rally IS the king's mine).
+  GST 140/205 (s14: 122/142, +81), SPAARK 149/132 (166/155, -40),
+  sprint 176/181 (300/267, -210), usquals 166/183 (181/207, -39);
+  finalsbot Large ab L r296 (s14: L r344, -48); benchbot Medium ab W
+  r1455 by king destruction (s14: W r2000pts — canary HELD, faster).
+  Net Small vs s14 -208. The GST survival gain (+81) is swamped by
+  sprint (-210): the marching king walks the blob into sprint's early
+  pressure / strings the blob out on the march, and the trans cost
+  (probe: 35 vs 55 ab, 20 vs 40 SPAARK, frozen after r100 in GST ba)
+  compounds it. The mechanism ENGAGED but converts only vs GST. Do NOT
+  re-run never-anchor variants: the geometry is now exhausted (H-B
+  gate, H-C location, G7 spearhead, J1 no-anchor — all dead), and C42
+  caps the king's speed at 1 move per 4 rounds in ANY geometry. Revert
+  verified bit-for-bit (0 refs to marchTarget/tourTaboo; benchbot
+  Medium ab W r2000pts reproduced exactly).
+
+## ROUND 7, item 2 — J2 points-max endgame: CLOSED WITH DATA, NOT BUILT
+Design: design/j2-points-max-design.md. Screen script: screen-j2.sh (10
+games, Medium/Large only — GST/SPAARK Medium ab+ba, sprint/usquals Large
+ab+ba, finalsbot Large ab, benchbot Medium ab).
+- Engine fact verified firsthand (javap TeamInfo): teamCatDamage =
+  damageToCats — damage YOUR team deals TO cats, farmed by rats biting
+  cats + cat traps. GST farms it after r1700 (BRCatMicro: attemptAttackCat
+  + attemptCatTrap; cat locations shared via NearbyCatSqueakInfo).
+- Baseline (tag -j2base) on clean s14: **1-9, gate 10/10 PASS.** Only
+  benchbot Medium ab W r2000pts (83-17 backstab, held). The other 9 all
+  end by KING DESTRUCTION at r159-344 (GST Medium 238/251, SPAARK
+  210/187, sprint Large 334/159, usquals Large 241/324, finalsbot Large
+  344). PointsDump margins at death: ours 5-42 vs theirs 58-95.
+- **Premise FALSE: Medium/Large games do NOT reach the cat leg.** J2's
+  mechanisms all gate at r>=1500; in 9/10 games the game is over 1200+
+  rounds before the first J2 gate opens, so J2 would be bit-for-bit s14
+  there. The bar is mathematically unpassable: even a perfect 100-0 in
+  the one r2000 game is +34/10 = +3.4 mean, below the +10 bar. The
+  points-max variant is not a separate lever — it requires survival to
+  r1500 that no screen has achieved. Do NOT re-run it on this build.
+  The king dies ~r250 on Medium/Large vs winners, the same shape as
+  Small (r122-300).
+
+## ROUND 7, item 3 — fresh food source mining: DONE, one unported mechanism found, probed, closed
+Clone: opponents/food-fresh/ (git clone --depth 1 alext101/battlecode26,
+Dec 6 ~22:20 EST). SECURITY CONSTRAINT: read-only text viewing ONLY — do
+not run/build/git-operate inside it. NOTE: there is NO standalone "food"
+bot package — food's bots ARE finalsbot/usqualsbot/sprint2bot (+benchbot,
+rushbot, sprint1bot, examplefuncsplayer). Read firsthand:
+Battlecode_Postmortem_2026.pdf (full) + finalsbot/RobotPlayer.java,
+Comms.java, Globals.java.
+- ALREADY PORTED (do not re-mine): ally-carry taxi (finalsbot
+  tryCheeseCourier :1055-1085 — pick up ally carrying >=100 cheese,
+  RETURN; bossbot2 runReturn has the GST taxi shape); squeak resqueak
+  propagation; shared-array mines/symmetry/SOS/formation; spawn tiers
+  16/22/32/42 (M2); GST shuttle economy 20/100; lexicographic micro;
+  king collects cheese + navigates to mines (P1); transfer to all 9 king
+  tiles (M95). Cheese-boost attacks: food REMOVED them (postmortem —
+  "a 2 HP advantage was essentially meaningless"); nothing to port.
+- CLOSED BY DATA (families already dead): all cat/points mechanisms
+  (J2 baseline above — games end r159-344, cat leg never starts; food's
+  own regret "I wish I had made more aggressive cat attacking" is the
+  same dead leg); face-heard-enemy-before-micro (Fig 10 — facing family
+  F5/F6/G8 dead); damage-based turning (sensing family, C37/C39);
+  spawn toward centre / random dirs (H-A spread dead); king
+  perpendicular cat escape (cats dead as a combat lever, miner r17);
+  mine cooldowns (our dry counters, same shape); return-at-40 / collect
+  up to 100 (tuning of the ported shuttle); heartbeat/dead-king cleanup
+  (infra, not a lever). SPAARK re-scan: lastSeenCat is micro
+  positioning (avoid the cat's 180-degree sight cone, BabyRatMicro
+  :154-163) + shared-array cat locations (Comms :6099-6100) — a micro
+  detail in a family M30 proved is not the lever; second-king rally /
+  role-switching / Sustain already closed (round 6). 3Mice re-scan:
+  v_1_18 CatKiller at r1000 (RobotPlayer.java:906, M1) — a points-leg
+  mechanism, dead on the J2 survival premise; nothing else unported.
+- GENUINELY UNPORTED — J3 baby-initiated formation: food finalsbot
+  RobotPlayer.java:2337-2340 — a baby with ratKingCenter==null AND
+  becomeKingRequiredConditions() AND becomeKingMineConditions() AND
+  sensedAllies.length > 3 squeaks its own location as the formation
+  centre (Comms.java:379-383). Conditions: bank (kings+1.5)*600
+  (1500 for 1 king, CHEESE_EMERGENCY_THRESHOLD=600), round>=100,
+  kings<max (5/2), dist^2>40 from a king, no sensed cats, known mines
+  >= kings*2, AT a chosen mine arrived with clear 3x3. Our ONLY
+  initiation is RatKing.manageFormation (king-gated) with the extra
+  ratCost >= 1.8x gate (65 on Small); the SQ_BECOME_KING plumbing
+  exists (kingListen writes it to S_FORM) but no baby ever initiates.
+  Engine constants (javap GameConstants): RAT_KING_UPGRADE_CHEESE_COST
+  = 50, MAX_NUMBER_OF_RAT_KINGS = 5/2, CUTOFF_ROUND = 1200,
+  BUILD_ROBOT_BASE_COST = 10 + 10 per 4 robots — so ratCost ~50 at
+  17 robots; the king's 65 gate needs ~26 robots. The ratCost gate is
+  why E3/E6/E7 never opened on Small; food has no such gate.
+- **J3 probe (tag -j3probe, 3 Small games, sequential): 0 initiations.**
+  GST ab L r122, GST ba L r142, SPAARK ab L r166 — all EXACT s14
+  reproductions; ZERO [J3-INIT] lines. Max global cheese per game:
+  1497 (GST ba), 1457 (SPAARK ab), 892 (GST ab) — the 1550 bank gate
+  never opens (ba missed by 53), then collapses to 72-82 by r100-125
+  on distress spawning. **Binding constraint is the bank, not the
+  initiator.** J3 CLOSED with data, NOT screened. Formation family now
+  closed on BOTH initiators (king-gated E3/E6/E7 + baby-initiated J3).
+  Design: design/j3-baby-initiated-formation-design.md. Revert verified
+  bit-for-bit (diff clean, 0 J3 refs; benchbot Medium ab W r2000pts
+  reproduced exactly).
+
+## ROUND 7 CLOSED (2026-12-06 ~23:20 EST)
+All three items done with data. (1) J1 never-anchoring king: probe
+passed on the corrected bar (C42: kings move at most once per 4 rounds;
+C41 refined — adj2 = 0 always, never boxed in), screen 43 DEAD 1-9, net
+Small -208 (GST +81 swamped by sprint -210). (2) J2 points-max: baseline
+falsified the premise (Medium/Large games end r159-344 by king
+destruction; cat leg never starts) — NOT BUILT. (3) Food mining: one
+genuinely unported mechanism (J3 baby-initiated formation) found, probed
+(0 initiations — bank max 1497 vs 1550 gate), NOT SCREENED. No screen
+passed the bar → no Small validation set, no set #8. **Best stays set #6,
+24/100; bossbot2 42/200 = 21.0%. src/bossbot2 = pure screen-14 build
+(verified bit-for-bit); src/bossbot/ and results-boss.csv untouched;
+results-boss2.csv still 200 rows.** Rounds 1-7 queues all exhausted with
+data. Per the round-7 brief, the remaining deliverable is
+design/bossbot3-dispersed-design.md (DESIGN ONLY — no code, no new
+folder, no new results file). A second rewrite needs Sripad's explicit
+tap. Push owed on his tap: rounds 3+4+5+6+7 records.

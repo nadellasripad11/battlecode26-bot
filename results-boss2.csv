@@ -98,3 +98,103 @@
 20261205-2105,Version41,Meow,B,Version41,336,The winning team destroyed all of the enemy team's rat kings.
 20261205-2105,Version41,ZeroDay,A,Version41,454,The winning team destroyed all of the enemy team's rat kings.
 20261205-2105,Version41,ZeroDay,B,Version41,376,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,benchbot,DefaultSmall,A,benchbot,212,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,DefaultSmall,A,sprint2bot,300,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,DefaultSmall,A,bossbot2,611,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,benchbot,DefaultSmall,B,benchbot,226,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,DefaultSmall,B,sprint2bot,267,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,DefaultSmall,B,lectureplayer,378,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,DefaultSmall,A,bossbot2,1283,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,sprint2bot,DefaultMedium,A,sprint2bot,256,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,DefaultSmall,B,examplefuncsplayer,528,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,lectureplayer,DefaultMedium,A,bossbot2,977,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,DefaultMedium,B,sprint2bot,559,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,DefaultMedium,A,examplefuncsplayer,1019,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,benchbot,DefaultMedium,A,bossbot2,2000,The winning team had more points at the end of the game.
+20261205-2231,lectureplayer,DefaultMedium,B,bossbot2,900,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,DefaultMedium,B,examplefuncsplayer,769,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,sprint2bot,DefaultLarge,A,sprint2bot,334,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,benchbot,DefaultMedium,B,benchbot,576,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,DefaultLarge,A,bossbot2,1122,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,DefaultLarge,B,sprint2bot,159,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,benchbot,DefaultLarge,A,benchbot,68,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,Meow,A,sprint2bot,255,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,DefaultLarge,A,bossbot2,1274,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,benchbot,DefaultLarge,B,benchbot,140,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,Meow,B,sprint2bot,501,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,DefaultLarge,B,examplefuncsplayer,532,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,benchbot,Meow,A,benchbot,355,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,DefaultLarge,B,bossbot2,2000,The winning team had more points at the end of the game.
+20261205-2231,benchbot,Meow,B,benchbot,213,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,sprint2bot,ZeroDay,A,sprint2bot,494,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,Meow,A,bossbot2,1299,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,lectureplayer,Meow,A,bossbot2,2000,The winning team had more points at the end of the game.
+20261205-2231,examplefuncsplayer,Meow,B,bossbot2,1310,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,sprint2bot,ZeroDay,B,sprint2bot,642,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,DefaultSmall,A,finalsbot,206,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,benchbot,ZeroDay,A,bossbot2,2000,The winning team had more points at the end of the game.
+20261205-2231,finalsbot,DefaultSmall,B,finalsbot,201,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,Meow,B,bossbot2,1692,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,DefaultMedium,A,finalsbot,237,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,ZeroDay,A,bossbot2,1310,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,benchbot,ZeroDay,B,benchbot,609,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,DefaultSmall,A,usqualsbot,181,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,DefaultMedium,B,finalsbot,312,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,DefaultSmall,B,usqualsbot,207,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,ZeroDay,A,bossbot2,1310,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,examplefuncsplayer,ZeroDay,B,bossbot2,1310,"The winning team destroyed all of the enemy team's rat kings. [GATE-FAIL (real game) — examplefuncsplayer is the Hello-World bot: never spawns babies / never transfers cheese by design; both kings present and acting, so the win counts.]"
+20261205-2231,Version41,DefaultSmall,A,Version41,122,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,DefaultMedium,A,usqualsbot,386,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,DefaultLarge,A,finalsbot,344,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultSmall,B,Version41,142,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,DefaultMedium,B,usqualsbot,250,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,lectureplayer,ZeroDay,B,bossbot2,1320,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,DefaultLarge,B,finalsbot,331,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultMedium,A,Version41,238,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,DefaultSmall,A,SPAARK,166,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,DefaultLarge,A,usqualsbot,241,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,DefaultSmall,B,SPAARK,155,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultMedium,B,Version41,251,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,Meow,A,finalsbot,480,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,DefaultMedium,A,SPAARK,210,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,DefaultLarge,B,usqualsbot,324,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,DefaultMedium,B,SPAARK,187,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultLarge,A,Version41,143,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,Meow,A,usqualsbot,388,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,DefaultLarge,A,SPAARK,168,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,Meow,B,finalsbot,1149,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultLarge,B,Version41,277,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,Meow,B,usqualsbot,579,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,Meow,A,Version41,210,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,DefaultLarge,B,SPAARK,260,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,Meow,A,SPAARK,123,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,ZeroDay,A,usqualsbot,497,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,ZeroDay,A,finalsbot,694,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,Meow,B,Version41,512,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,finalsbot,ZeroDay,B,finalsbot,625,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,Meow,B,SPAARK,548,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,usqualsbot,ZeroDay,B,usqualsbot,615,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,ZeroDay,A,Version41,321,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,DefaultSmall,A,v_1_18,252,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,DefaultSmall,B,v_1_18,234,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,DefaultMedium,A,v_1_18,215,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,ZeroDay,B,Version41,365,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,DefaultMedium,B,v_1_18,272,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,ZeroDay,A,SPAARK,730,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,DefaultLarge,A,v_1_18,296,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,SPAARK,ZeroDay,B,SPAARK,507,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,DefaultLarge,B,v_1_18,249,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,Meow,A,v_1_18,533,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,Meow,B,v_1_18,1277,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,v_1_18,ZeroDay,A,bossbot2,2000,The winning team had more points at the end of the game.
+20261205-2231,v_1_18,ZeroDay,B,v_1_18,2000,The winning team had more points at the end of the game.
+20261205-2231,Version41,DefaultSmall-,A,Version41,122,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultSmall-,B,Version41,142,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultMedium-,A,Version41,238,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultMedium-,B,Version41,251,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultLarge-,A,Version41,143,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,DefaultLarge-,B,Version41,277,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,Meow-,A,Version41,210,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,Meow-,B,Version41,512,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,ZeroDay-,A,Version41,321,The winning team destroyed all of the enemy team's rat kings.
+20261205-2231,Version41,ZeroDay-,B,Version41,365,The winning team destroyed all of the enemy team's rat kings.

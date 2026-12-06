@@ -23,7 +23,13 @@ public class Phalanx {
     }
 
     /** Dry trigger: consecutive rounds with no cheese sensed within 6
-     *  of the rally point before the king rotates the rally. */
+     *  of the rally point before the king rotates the rally.
+     *  Screen-16 S2 (10) REVERTED — net Small -106 vs s14 (sprint
+     *  -117, SPAARK -23; GST ba +48 was the only gain): faster
+     *  rotation did not fill the bank, it fragmented the blob onto
+     *  false dries. Benchbot Medium ab still won (W r1700 by kill
+     *  vs W r2000pts) but kings=1/form=null at r200-300 — the kill
+     *  is a long-game shape flip, not S2-driven. Back to 20. */
     public static final int DRY_TRIGGER = 20;
 
     /**
@@ -152,6 +158,12 @@ public class Phalanx {
      * deterministic function of the shared known-mine set), so the blob
      * moves as a unit. The 20-round threshold is the guard against a
      * false dry (cheese just outside this rat's 90-degree vision cone).
+     * Screen-18 S4 (second rally mine) REVERTED — net Small -112 vs
+     * s14 (GST +44 but SPAARK -72, sprint -80): the split ENGAGED
+     * (GST ab babies10=9 at r50-100 — the blob was in two pieces) but
+     * trans barely moved (75 total vs s14's ~55, vs GST's 700) and each
+     * sub-blob lost alone to GST's 16 mass (king dead r119). Splitting
+     * a losing mass loses twice. The §9/§11 queue is now EXHAUSTED.
      */
     public static void updateHarvestMine() {
         if (G.rallyLoc == null || G.mineCount == 0) return;

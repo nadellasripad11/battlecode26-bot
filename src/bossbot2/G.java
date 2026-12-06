@@ -137,6 +137,14 @@ public class G {
             mapInit = true;
         }
         // Station offset: 8 slots on a radius-2/3 disc around the rally point.
+        // Screen-17 S3 (Small radius 4) REVERTED — net Small -101 vs s14
+        // (GST +55 but sprint -162): the wider disc DID lift the bank
+        // early (sprint ab cheese 457@r125 vs s14's 37) but trans
+        // FLATLINED at 130 after r125 — the blob sat defending the king
+        // (babies10=14 at the king, 10 tiles from the mine) and starved
+        // together (king HP 600→80, cheese 752→77 by r200; babies 16→6).
+        // Wider stations did not fix collection; they let the blob drift
+        // off the mine into a defensive crouch. Back to radius 2.
         int s = Math.abs(myID) % 8;
         int[][] off = {{0, 0}, {2, 0}, {-2, 0}, {0, 2}, {0, -2}, {2, 2}, {-2, -2}, {2, -2}};
         stationDX = off[s][0];

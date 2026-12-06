@@ -12,7 +12,7 @@ import re, sys, csv
 from collections import defaultdict
 
 GAME = re.compile(
-    r"^(\S+)-vs-(\S+)-on-(\S+)-(ab|ba) :: .*?(\S+) \([AB]\) wins \(round (\d+)\) :: .* Reason: (.*)$"
+    r"^(\S+)-vs-(\S+)-on-(\S+)-(ab|ba|x10) :: .*?(\S+) \([AB]\) wins \(round (\d+)\) :: .* Reason: (.*)$"
 )
 
 BOTPKG = "bossbot2"
@@ -31,7 +31,14 @@ def main():
                     continue
                 a, b, mapname, suffix, winner, rounds, reason = m.groups()
                 opp = b if a == BOTPKG else a
-                side = "A" if suffix == "ab" else "B"
+                # ab/ba encode the side directly; -x10 games list bossbot2
+                # first when it is A, so derive the side from team order.
+                if suffix == "ab":
+                    side = "A"
+                elif suffix == "ba":
+                    side = "B"
+                else:
+                    side = "A" if a == BOTPKG else "B"
                 rows.append([ts, opp, mapname, side, winner, rounds, reason])
     with open(outfile, "a", newline="") as f:
         w = csv.writer(f)

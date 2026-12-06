@@ -80,6 +80,10 @@ public class BabyRat {
         // from the shared array, so no sensing is needed. When the rat
         // arrives it will sense the attackers and micro will engage.
         // Rats already adjacent to an enemy fight in place (step 3).
+        // Screen-15 S1 (all-hands: drop the adjacent-enemy exception)
+        // REVERTED — net Small -161 vs s14, SPAARK ab 166→140: the
+        // walk-away rats died in transit / the mine was gifted, and the
+        // king still died alone (babies25=0 at r125).
         if (G.sosActive && G.sosLoc != null &&
             G.myLoc.distanceSquaredTo(G.sosLoc) <= 144 &&
             !(G.nearestEnemy != null && G.nearestEnemyDist <= 2)) {
